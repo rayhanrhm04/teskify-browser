@@ -117,6 +117,15 @@ export async function runBrowserSmoke(mode: 'write' | 'read') {
       await ready(urlB);
       require('tabCreateReorderSwitchClose', tabs().length === 1);
 
+      await browser('navigate', {url:fixture+'popup'});
+      await ready(fixture+'popup');
+      await browser('popup-fixture');
+      await until(async () => tabs().map(tab => tab.title), titles => titles.includes('Fixture B') && titles.length === 2);
+      require('targetBlankOpensTab', (await page()).url === urlB);
+      await clickable('button[aria-label="Close Fixture B"]');
+      await browser('navigate', {url:urlB});
+      await ready(urlB);
+
       await browser('save-bookmark',{url:urlA,title:'Before edit'});
       const entry = (await browser('bookmarks',{query:urlA}))[0];
       await browser('save-bookmark',{entryId:entry.id,url:urlA,title:bookmarkTitle});
@@ -191,7 +200,7 @@ export async function runBrowserSmoke(mode: 'write' | 'read') {
           .find(button => button.textContent?.trim().startsWith(name)), Boolean);
       (await findInspectorTab('Console'))!.click();
       await until(async () => document.querySelector('.console-messages')?.textContent,
-        text => !!text?.includes('qara-console-A'));
+        text => !!text?.includes('teskify-console-A'));
       require('inspectorShowsLiveConsole', true);
       (await findInspectorTab('Responsive'))!.click();
       const workspace = await until(async () => Array.from(document.querySelectorAll<HTMLButtonElement>('.inspector-form button'))

@@ -1,6 +1,8 @@
 mod downloads;
 mod inspector_events;
 mod library;
+mod migrate;
+mod nav;
 #[cfg(feature = "phase2-spike")]
 mod phase2_spike;
 mod productivity;
@@ -37,7 +39,7 @@ use webview2_com::{
         ICoreWebView2DevToolsProtocolEventReceivedEventArgs2, ICoreWebView2Environment8,
         ICoreWebView2_11, ICoreWebView2_15, ICoreWebView2_2, COREWEBVIEW2_FAVICON_IMAGE_FORMAT_PNG,
     },
-    NavigationCompletedEventHandler, NavigationStartingEventHandler,
+    NavigationCompletedEventHandler, NavigationStartingEventHandler, NewWindowRequestedEventHandler,
 };
 use windows::Win32::{Foundation::HWND, UI::WindowsAndMessaging::IsWindow};
 use windows::Win32::{
@@ -82,6 +84,7 @@ enum Listener {
     Starting(i64),
     Completed(i64),
     Favicon(i64),
+    NewWindow(i64),
     DevTools(&'static str, i64),
 }
 
@@ -211,14 +214,81 @@ fn fixture(url: &Url) -> bool {
 }
 
 fn permitted(url: &Url) -> bool {
-    let web = matches!(url.scheme(), "http" | "https")
-        && url.host_str().is_some_and(|host| {
-            let host = host.trim_end_matches('.');
-            !host.ends_with(".localhost")
-                && !(url.port() == Some(1420)
-                    && (host == "localhost" || host == "[::1]" || host.starts_with("127.")))
-        });
-    web && url.username().is_empty() && url.password().is_none()
+    nav::permitted(url)
+}
+
+#[derive(Clone)]
+struct PendingWindow {
+    source: String,
+    url: String,
+    profile: Profile,
+}
+
+#[derive(Default)]
+struct PendingWindows(Mutex<Vec<PendingWindow>>);
+
+fn queue_popup(app: &AppHandle, source: &str, profile: Profile, raw: &str) {
+    let Ok(url) = Url::parse(raw) else {
+        return;
+    };
+    if !nav::popup_allowed(&url) {
+        return;
+    }
+    let pending = app.state::<PendingWindows>();
+    let Ok(mut queue) = pending.0.lock() else {
+        return;
+    };
+    if queue
+        .iter()
+        .any(|item| item.source == source && item.url == url.as_str())
+    {
+        return;
+    }
+    if queue.len() >= 8 {
+        queue.remove(0);
+    }
+    queue.push(PendingWindow {
+        source: source.to_owned(),
+        url: url.as_str().to_owned(),
+        profile,
+    });
+}
+
+fn lock_shell_webview(shell: &Webview) -> Result<()> {
+    shell
+        .with_webview(|platform| {
+            let result = unsafe {
+                platform.controller().CoreWebView2().and_then(|core| {
+                    let starting = NavigationStartingEventHandler::create(Box::new(|_, args| {
+                        if let Some(args) = args {
+                            let mut uri = Default::default();
+                            args.Uri(&mut uri)?;
+                            let allowed = Url::parse(&take_pwstr(uri))
+                                .is_ok_and(|url| nav::shell_navigation_allowed(&url));
+                            if !allowed {
+                                args.SetCancel(true)?;
+                            }
+                        }
+                        Ok(())
+                    }));
+                    let mut token = 0;
+                    core.add_NavigationStarting(&starting, &mut token)?;
+                    let popup = NewWindowRequestedEventHandler::create(Box::new(|_, args| {
+                        if let Some(args) = args {
+                            args.SetHandled(true)?;
+                        }
+                        Ok(())
+                    }));
+                    let mut token = 0;
+                    core.add_NewWindowRequested(&popup, &mut token)?;
+                    Ok(())
+                })
+            };
+            if let Err(error) = result {
+                eprintln!("Trusted shell navigation lock unavailable: {error}");
+            }
+        })
+        .map_err(error)
 }
 
 fn error(e: impl std::fmt::Display) -> String {
@@ -300,9 +370,9 @@ fn event_summary(event: &str, payload: &Value) -> Value {
         });
     let console_marker = payload["args"][0]["value"]
         .as_str()
-        .filter(|value| matches!(*value, "qara-console-A" | "qara-console-B"));
+        .filter(|value| matches!(*value, "teskify-console-A" | "teskify-console-B"));
     let exception = payload["exceptionDetails"]["exception"]["description"].as_str();
-    let exception_marker = ["qara-exception-A", "qara-exception-B"]
+    let exception_marker = ["teskify-exception-A", "teskify-exception-B"]
         .into_iter()
         .find(|marker| exception.is_some_and(|v| v.contains(marker)));
     let parsed = url.and_then(|url| Url::parse(url).ok()).filter(permitted);
@@ -348,9 +418,11 @@ fn event_summary(event: &str, payload: &Value) -> Value {
 }
 
 fn subscribe(view: &Webview, events: Events, app: AppHandle, profile: Profile) -> Result<()> {
-    let phase_zero = std::env::var_os("QARA_PHASE0_SMOKE").is_some();
+    let phase_zero = std::env::var_os("TESKIFY_PHASE0_SMOKE").is_some();
     let private = app.state::<Libraries>().private;
     let label = view.label().to_owned();
+    let popup_app = app.clone();
+    let popup_label = label.clone();
     let (send, receive) = mpsc::channel();
     view.with_webview(move |platform| {
         let result = unsafe {
@@ -434,6 +506,22 @@ fn subscribe(view: &Webview, events: Events, app: AppHandle, profile: Profile) -
                         .listeners
                         .push(Listener::Download(token));
                 }
+                let popup = NewWindowRequestedEventHandler::create(Box::new(move |_, args| {
+                    if let Some(args) = args {
+                        let mut uri = Default::default();
+                        args.Uri(&mut uri)?;
+                        queue_popup(&popup_app, &popup_label, profile, &take_pwstr(uri));
+                        args.SetHandled(true)?;
+                    }
+                    Ok(())
+                }));
+                let mut token = 0;
+                core.add_NewWindowRequested(&popup, &mut token)?;
+                events
+                    .lock()
+                    .unwrap()
+                    .listeners
+                    .push(Listener::NewWindow(token));
                 if let Ok(favicon_core) = core.cast::<ICoreWebView2_15>() {
                     let state = Arc::downgrade(&events);
                     let handler = FaviconChangedEventHandler::create(Box::new(move |sender, _| {
@@ -583,6 +671,7 @@ fn remove_listeners(view: &Webview, state: &Events) -> Result<(usize, usize)> {
                     Listener::Favicon(token) => core
                         .cast::<ICoreWebView2_15>()
                         .and_then(|core| core.remove_FaviconChanged(token)),
+                    Listener::NewWindow(token) => core.remove_NewWindowRequested(token),
                     Listener::DevTools(name, token) => core
                         .GetDevToolsProtocolEventReceiver(&HSTRING::from(name))
                         .and_then(|receiver| receiver.remove_DevToolsProtocolEventReceived(token)),
@@ -834,8 +923,8 @@ fn launch_private() -> Result<Value> {
     let spawned = std::process::Command::new(std::env::current_exe().map_err(error)?)
         .arg("--private-window")
         .env("WEBVIEW2_USER_DATA_FOLDER", &directory)
-        .env_remove("QARA_PHASE0_SMOKE")
-        .env_remove("QARA_PHASE1_SMOKE")
+        .env_remove("TESKIFY_PHASE0_SMOKE")
+        .env_remove("TESKIFY_PHASE1_SMOKE")
         .env_remove("TESKIFY_BENCHMARK_DIR")
         .spawn();
     let mut child = match spawned {
@@ -1019,7 +1108,7 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             return Ok(Value::Null);
         }
         "capture-fixture-evidence"
-            if std::env::var("QARA_PHASE1_SMOKE").as_deref() == Ok("capture") =>
+            if std::env::var("TESKIFY_PHASE1_SMOKE").as_deref() == Ok("capture") =>
         {
             let dir = productivity::test_exports().ok_or("Missing capture test directory")?;
             return screenshot::fixture_evidence(&dir);
@@ -1057,7 +1146,7 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             let (bitmap, width, height) = capture.clipboard_bitmap(area)?;
             let window = app.get_window("main").ok_or("Missing browser window")?;
             let owner = window.hwnd().map_err(error)?;
-            let verified = if std::env::var("QARA_PHASE1_SMOKE").as_deref() == Ok("capture")
+            let verified = if std::env::var("TESKIFY_PHASE1_SMOKE").as_deref() == Ok("capture")
                 && productivity::test_exports().is_some()
             {
                 if capture.is_desktop() {
@@ -1072,7 +1161,7 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             return Ok(json!({"width":width,"height":height,"nativeFixtureRoundTrip":verified}));
         }
         "phase15-report" => {
-            let mode = std::env::var("QARA_PHASE1_SMOKE").map_err(error)?;
+            let mode = std::env::var("TESKIFY_PHASE1_SMOKE").map_err(error)?;
             if !matches!(mode.as_str(), "productivity" | "private")
                 || productivity::test_exports().is_none()
             {
@@ -1222,6 +1311,24 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             .for_profile(Profile::from_data(&data)?)
             .action(action, &data);
     }
+    if action == "pending-windows" {
+        let pending = app.state::<PendingWindows>();
+        let mut queue = pending.0.lock().map_err(error)?;
+        let items = queue
+            .drain(..)
+            .map(|item| {
+                json!({
+                    "source": item.source,
+                    "url": item.url,
+                    "profile": match item.profile {
+                        Profile::Personal => "personal",
+                        Profile::Work => "work",
+                    }
+                })
+            })
+            .collect::<Vec<_>>();
+        return Ok(json!(items));
+    }
     let state = app.state::<Mutex<Tabs>>();
     let mut tabs = state.lock().map_err(error)?;
     if tabs.responsive {
@@ -1332,7 +1439,7 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             Ok(Value::Null)
         }
         "status" => Ok(
-            json!({"trusted":true,"smoke":std::env::var_os("QARA_PHASE0_SMOKE").is_some(),"browserSmoke":std::env::var("QARA_PHASE1_SMOKE").ok(),"resourceSmoke":std::env::var_os("TESKIFY_BENCHMARK_DIR").is_some(),"privateWindow":libraries.private}),
+            json!({"trusted":true,"smoke":std::env::var_os("TESKIFY_PHASE0_SMOKE").is_some(),"browserSmoke":std::env::var("TESKIFY_PHASE1_SMOKE").ok(),"resourceSmoke":std::env::var_os("TESKIFY_BENCHMARK_DIR").is_some(),"privateWindow":libraries.private}),
         ),
         "open" => {
             let profile = Profile::from_data(&data)?;
@@ -1363,10 +1470,15 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
                         LogicalSize::new(640.0, 425.0).into(),
                     )
                 });
+            let popup_app = app.clone();
+            let popup_label = label.clone();
             let builder =
                 WebviewBuilder::new(&label, WebviewUrl::External("about:blank".parse().unwrap()))
                     .on_navigation(|url| url.as_str() == "about:blank" || permitted(url))
-                    .on_new_window(|_, _| NewWindowResponse::Deny)
+                    .on_new_window(move |url, _| {
+                        queue_popup(&popup_app, &popup_label, profile, url.as_str());
+                        NewWindowResponse::Deny
+                    })
                     .on_page_load(move |_, event| {
                         if let Some(events) = lifecycle.upgrade() {
                             record(
@@ -1381,10 +1493,10 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             let builder = if libraries.private {
                 builder.incognito(true)
             } else {
-                match (std::env::var_os("QARA_PHASE1_SMOKE").is_some(), profile) {
-                    (true, Profile::Personal) => builder.profile_identifier(*b"qara-test-p-0001"),
-                    (true, Profile::Work) => builder.profile_identifier(*b"qara-test-w-0001"),
-                    (false, Profile::Work) => builder.profile_identifier(*b"qara-work-v1-001"),
+                match (std::env::var_os("TESKIFY_PHASE1_SMOKE").is_some(), profile) {
+                    (true, Profile::Personal) => builder.profile_identifier(*b"tesk-test-p-0001"),
+                    (true, Profile::Work) => builder.profile_identifier(*b"tesk-test-w-0001"),
+                    (false, Profile::Work) => builder.profile_identifier(*b"tesk-work-v1-001"),
                     (false, Profile::Personal) => builder,
                 }
             };
@@ -1475,7 +1587,7 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
                 let result = (|| {
                     let url = view.url().map_err(error)?;
                     if data["testSlowSleep"] == true
-                        && std::env::var("QARA_PHASE1_SMOKE").as_deref() == Ok("productivity")
+                        && std::env::var("TESKIFY_PHASE1_SMOKE").as_deref() == Ok("productivity")
                         && productivity::test_exports().is_some()
                         && fixture(&url)
                     {
@@ -1817,7 +1929,7 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             let root = app.path().app_local_data_dir().map_err(error)?;
             let dir = if let Some(benchmark) = std::env::var_os("TESKIFY_BENCHMARK_DIR") {
                 std::path::PathBuf::from(benchmark).join("library")
-            } else if std::env::var_os("QARA_PHASE1_SMOKE").is_some() {
+            } else if std::env::var_os("TESKIFY_PHASE1_SMOKE").is_some() {
                 root.join("phase-1-test").join("reports")
             } else {
                 root.join("reports")
@@ -1843,11 +1955,11 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             let width = data["width"]
                 .as_u64()
                 .filter(|n| (200..=900).contains(n))
-                .ok_or("Width 200ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“900")?;
+                .ok_or("Width 200-900")?;
             let height = data["height"]
                 .as_u64()
                 .filter(|n| (200..=550).contains(n))
-                .ok_or("Height 200ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“550")?;
+                .ok_or("Height 200-550")?;
             view.ok_or("Unknown tab")?
                 .set_size(LogicalSize::new(width as f64, height as f64))
                 .map_err(error)?;
@@ -1863,7 +1975,7 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
         )?["result"]["value"]
             .clone()),
         "qa-fixture" => {
-            if std::env::var("QARA_PHASE1_SMOKE").as_deref() != Ok("productivity") || productivity::test_exports().is_none() {
+            if std::env::var("TESKIFY_PHASE1_SMOKE").as_deref() != Ok("productivity") || productivity::test_exports().is_none() {
                 return Err("Fixture action requires the isolated productivity test".into());
             }
             let view = view.ok_or("Unknown tab")?;
@@ -1885,7 +1997,7 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             Ok(cdp(&view, "Runtime.evaluate", json!({"expression":expression,"returnByValue":true,"awaitPromise":true}))?["result"]["value"].clone())
         }
         "inspector-fixture-load" => {
-            if std::env::var("QARA_PHASE1_SMOKE").as_deref() != Ok("inspector") || productivity::test_exports().is_none() {
+            if std::env::var("TESKIFY_PHASE1_SMOKE").as_deref() != Ok("inspector") || productivity::test_exports().is_none() {
                 return Err("Inspector load is available only in its isolated benchmark".into());
             }
             let view = view.ok_or("Unknown tab")?;
@@ -1970,6 +2082,20 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
             tabs.screenshot = None;
             Ok(Value::Null)
         }
+        "popup-fixture" => {
+            if !matches!(
+                std::env::var("TESKIFY_PHASE1_SMOKE").as_deref(),
+                Ok("write" | "read")
+            ) {
+                return Err("Popup fixture requires the isolated browser smoke".into());
+            }
+            let view = view.ok_or("Unknown tab")?;
+            if view.url().map_err(error)?.path() != "/popup" {
+                return Err("Open the popup fixture first".into());
+            }
+            drop(tabs);
+            fixture_click_scaled(&view, 1.0, 140.0, 128.0)
+        }
         "isolation" => {
             let view = view.ok_or("Unknown tab")?;
             if !fixture(&view.url().map_err(error)?) {
@@ -1988,7 +2114,7 @@ fn run(app: &AppHandle, action: &str, data: Value) -> Result<Value> {
         "report" => {
             let dir = app.path().app_local_data_dir().map_err(error)?;
             std::fs::create_dir_all(&dir).map_err(error)?;
-            let filename = match std::env::var("QARA_PHASE1_SMOKE").as_deref() {
+            let filename = match std::env::var("TESKIFY_PHASE1_SMOKE").as_deref() {
                 Ok("write") => "phase-1-write.json",
                 Ok("read") => "phase-1-read.json",
                 Ok("responsive") => "phase-2f-responsive.json",
@@ -2069,6 +2195,7 @@ fn main() {
     let app = tauri::Builder::default()
         .setup(move |app| {
             if let Some(shell) = app.get_webview("main") {
+                lock_shell_webview(&shell).map_err(std::io::Error::other)?;
                 shell.with_webview(|platform| unsafe {
                     use webview2_com::Microsoft::Web::WebView2::Win32::ICoreWebView2Settings9;
                     let result = platform
@@ -2087,10 +2214,14 @@ fn main() {
                 root.join("library")
             } else if let Some(root) = std::env::var_os("TESKIFY_BENCHMARK_DIR") {
                 std::path::PathBuf::from(root).join("library")
-            } else if std::env::var_os("QARA_PHASE1_SMOKE").is_some() {
+            } else if std::env::var_os("TESKIFY_PHASE1_SMOKE").is_some() {
                 app.path().app_local_data_dir()?.join("phase-1-test")
             } else {
-                app.path().app_local_data_dir()?
+                let dir = app.path().app_local_data_dir()?;
+                if !private {
+                    migrate::migrate_legacy_app_data(&dir).map_err(std::io::Error::other)?;
+                }
+                dir
             };
             #[cfg(feature = "phase2-spike")]
             let dir = spike_root.join("library");
@@ -2122,6 +2253,7 @@ fn main() {
             Ok(())
         })
         .manage(Mutex::new(Tabs::default()))
+        .manage(PendingWindows::default())
         .manage(responsive::Workspace::default())
         .manage(productivity::ResourceSampler::default())
         .on_window_event(|window, event| {

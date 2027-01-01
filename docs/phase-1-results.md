@@ -1,6 +1,6 @@
 # Phase 1 Windows results
 
-The locked native build and the TypeScript/Vite production build passed. The browser opens from `src-tauri/target/debug/qara.exe`. The shell was also inspected in its actual Windows window.
+The locked native build and the TypeScript/Vite production build passed. The browser opens from `src-tauri/target/debug/teskify.exe`. The shell was also inspected in its actual Windows window.
 
 | Criterion | Result |
 | --- | --- |

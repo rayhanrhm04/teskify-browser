@@ -12,15 +12,15 @@ $reportName = switch ($Phase) {
     'inspector' { 'phase-2j-inspector.json' }
     default { "phase-1-$Phase.json" }
 }
-$report = Join-Path (Join-Path $env:LOCALAPPDATA 'com.qara.phasezero') $reportName
+$report = Join-Path (Join-Path $env:LOCALAPPDATA 'com.teskify.browser') $reportName
 if (-not (Test-Path -LiteralPath $binary)) {
     throw "Build the executable first. Expected $binary"
 }
 
 $fixture = $null
 $app = $null
-$originalSmoke = $env:QARA_PHASE0_SMOKE
-$originalBrowserSmoke = $env:QARA_PHASE1_SMOKE
+$originalSmoke = $env:TESKIFY_PHASE0_SMOKE
+$originalBrowserSmoke = $env:TESKIFY_PHASE1_SMOKE
 $previousWebviewData = $env:WEBVIEW2_USER_DATA_FOLDER
 $previousArtifactData = $env:TESKIFY_TEST_EXPORT_DIR
 $testDir = $null
@@ -113,11 +113,11 @@ try {
     if (-not $ready -or $fixture.HasExited) { throw 'Fixture failed readiness check.' }
 
     if ($Phase -eq 'zero') {
-        $env:QARA_PHASE0_SMOKE = '1'
-        $env:QARA_PHASE1_SMOKE = $null
+        $env:TESKIFY_PHASE0_SMOKE = '1'
+        $env:TESKIFY_PHASE1_SMOKE = $null
     } else {
-        $env:QARA_PHASE0_SMOKE = $null
-        $env:QARA_PHASE1_SMOKE = $Phase
+        $env:TESKIFY_PHASE0_SMOKE = $null
+        $env:TESKIFY_PHASE1_SMOKE = $Phase
     }
     if ($Phase -in 'zero','productivity','private','responsive','capture','inspector') {
         $testDir = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ('teskify-smoke-' + [guid]::NewGuid()))
@@ -169,8 +169,8 @@ https://example.com/page,Fixture visit,2025-01-01T09:30:00Z
     }
     throw "No fresh smoke evidence after $TimeoutSeconds seconds."
 } finally {
-    $env:QARA_PHASE0_SMOKE = $originalSmoke
-    $env:QARA_PHASE1_SMOKE = $originalBrowserSmoke
+    $env:TESKIFY_PHASE0_SMOKE = $originalSmoke
+    $env:TESKIFY_PHASE1_SMOKE = $originalBrowserSmoke
     $env:WEBVIEW2_USER_DATA_FOLDER = $previousWebviewData
     $env:TESKIFY_TEST_EXPORT_DIR = $previousArtifactData
     if ($app -and -not $app.HasExited) {

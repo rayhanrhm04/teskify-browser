@@ -11,14 +11,14 @@ if (-not (Test-Path -LiteralPath $binary)) { throw 'Build the Phase 2 spike bina
 $root = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ('teskify-phase2-' + [guid]::NewGuid()))
 $fixture = $null
 $app = $null
-$names = 'TESKIFY_PHASE2_SPIKE_DIR','WEBVIEW2_USER_DATA_FOLDER','QARA_PHASE0_SMOKE','QARA_PHASE1_SMOKE','TESKIFY_BENCHMARK_DIR','TESKIFY_RESPONSIVE_SPIKE'
+$names = 'TESKIFY_PHASE2_SPIKE_DIR','WEBVIEW2_USER_DATA_FOLDER','TESKIFY_PHASE0_SMOKE','TESKIFY_PHASE1_SMOKE','TESKIFY_BENCHMARK_DIR','TESKIFY_RESPONSIVE_SPIKE'
 $old = @{}
 foreach ($name in $names) { $old[$name] = [Environment]::GetEnvironmentVariable($name) }
 try {
     $env:TESKIFY_PHASE2_SPIKE_DIR = $root.FullName
     $env:WEBVIEW2_USER_DATA_FOLDER = (New-Item -ItemType Directory -Path (Join-Path $root.FullName 'webview')).FullName
-    $env:QARA_PHASE0_SMOKE = $null
-    $env:QARA_PHASE1_SMOKE = $null
+    $env:TESKIFY_PHASE0_SMOKE = $null
+    $env:TESKIFY_PHASE1_SMOKE = $null
     $env:TESKIFY_BENCHMARK_DIR = $null
     $env:TESKIFY_RESPONSIVE_SPIKE = if ($WorkspaceBenchmark) { 'benchmark' } elseif ($Responsive) { '1' } else { $null }
     $fixtureScript = Join-Path $PSScriptRoot 'phase-2-fixture.mjs'

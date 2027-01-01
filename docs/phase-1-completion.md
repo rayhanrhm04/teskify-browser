@@ -44,4 +44,4 @@ cargo build --locked --manifest-path src-tauri/Cargo.toml --features tauri/custo
 .\scripts\benchmark-resources.ps1
 ```
 
-Smoke test memakai database uji dan menulis hasil ke `%LOCALAPPDATA%\com.qara.phasezero`. Benchmark memakai profil WebView2 dan database di direktori sementara yang terpisah. Integrasi favicon menggunakan `GetFavicon` dan `FaviconChanged`. [Referensi ICoreWebView2_15](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_15)
+Smoke test memakai database uji dan menulis hasil ke `%LOCALAPPDATA%\com.teskify.browser`. Benchmark memakai profil WebView2 dan database di direktori sementara yang terpisah. Integrasi favicon menggunakan `GetFavicon` dan `FaviconChanged`. [Referensi ICoreWebView2_15](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/icorewebview2_15)

@@ -19,7 +19,7 @@ $known = @{}
 $fixture = $null
 $app = $null
 $previous = @{}
-$variables = @('TESKIFY_BENCHMARK_DIR','WEBVIEW2_USER_DATA_FOLDER','QARA_PHASE0_SMOKE','QARA_PHASE1_SMOKE')
+$variables = @('TESKIFY_BENCHMARK_DIR','WEBVIEW2_USER_DATA_FOLDER','TESKIFY_PHASE0_SMOKE','TESKIFY_PHASE1_SMOKE')
 foreach ($name in $variables) { $previous[$name] = [Environment]::GetEnvironmentVariable($name) }
 
 function Read-Json($path) {
@@ -62,8 +62,8 @@ try {
 
     $env:TESKIFY_BENCHMARK_DIR = $runDir
     $env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $runDir 'webview'
-    $env:QARA_PHASE0_SMOKE = $null
-    $env:QARA_PHASE1_SMOKE = $null
+    $env:TESKIFY_PHASE0_SMOKE = $null
+    $env:TESKIFY_PHASE1_SMOKE = $null
     $app = Start-Process $binary -WindowStyle Hidden -PassThru
     $timer = [Diagnostics.Stopwatch]::StartNew()
     $lastMarker = ''

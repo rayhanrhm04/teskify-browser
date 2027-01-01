@@ -293,9 +293,9 @@ pub(crate) fn save_path_in(
 }
 
 pub fn test_exports() -> Option<PathBuf> {
-    if std::env::var_os("QARA_PHASE0_SMOKE").is_some()
+    if std::env::var_os("TESKIFY_PHASE0_SMOKE").is_some()
         || matches!(
-            std::env::var("QARA_PHASE1_SMOKE").as_deref(),
+            std::env::var("TESKIFY_PHASE1_SMOKE").as_deref(),
             Ok("productivity" | "private" | "responsive" | "capture" | "inspector")
         )
     {

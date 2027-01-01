@@ -141,6 +141,7 @@ impl Preview {
         .profile_identifier(profile)
         .incognito(true)
         .on_navigation(|url| url.as_str() == "about:blank" || permitted(url))
+        // Responsive Workspace previews stay isolated: popups must not open product tabs.
         .on_new_window(|_, _| NewWindowResponse::Deny);
         let view = host
             .add_child(

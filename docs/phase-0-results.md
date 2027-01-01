@@ -1,4 +1,4 @@
-# Qara v0.1 Phase 0 evaluation
+# Teskify v0.1 Phase 0 evaluation
 
 The Windows proof of concept passed the Phase 0 smoke checks on Windows x64 build 26300 and WebView2 159.0.4402.78. See the [raw smoke report](evidence/phase-0-smoke.json) and [captured tab A](evidence/fixture-tab-a.png).
 

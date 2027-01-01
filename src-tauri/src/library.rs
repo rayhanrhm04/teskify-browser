@@ -75,7 +75,7 @@ impl Library {
                 COMMIT;
             ").map_err(error)?,
             1..=4 => {}
-            _ => return Err("Browser data was created by a newer version of Qara".into()),
+            _ => return Err("Browser data was created by a newer version of Teskify".into()),
         }
         if version < 2 {
             crate::reports::migrate(&connection)?;

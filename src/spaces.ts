@@ -15,17 +15,33 @@ export type Favorite = { url: string; title: string };
 export type Space = { tabs: Tab[]; active: number; groups: Group[]; favorites: Favorite[]; tone: Tone; tint: number; accent?:string; memorySaver?:boolean; sleepMinutes?:number; exceptions?:string[] };
 export type Spaces = Record<Profile, Space>;
 
-const key = 'qara.sidebar.v1';
+const key = 'teskify.sidebar.v1';
+const legacyKey = 'qara.sidebar.v1';
 const defaults = (): Spaces => ({
   personal:{tabs:[{key:0}],active:0,groups:[],favorites:[],tone:'plum',tint:33},
   work:{tabs:[{key:1}],active:1,groups:[],favorites:[],tone:'moss',tint:38},
 });
 
+function sidebarStorageKey(testStorage: boolean, legacy = false) {
+  return (legacy ? legacyKey : key) + (testStorage ? '.test' : '');
+}
+
+function readSidebarStorage(testStorage: boolean) {
+  const current = localStorage.getItem(sidebarStorageKey(testStorage));
+  if (current != null) return current;
+  const legacy = localStorage.getItem(sidebarStorageKey(testStorage, true));
+  if (legacy != null) {
+    localStorage.setItem(sidebarStorageKey(testStorage), legacy);
+    return legacy;
+  }
+  return null;
+}
+
 export function loadSpaces(restore: boolean, testStorage = false, restoreTabs = true): Spaces {
   const original = defaults();
   if (!restore) return original;
   try {
-    const stored = JSON.parse(localStorage.getItem(testStorage ? key+".test" : key) ?? 'null');
+    const stored = JSON.parse(readSidebarStorage(testStorage) ?? 'null');
     let next = 2;
     for (const profile of profiles) {
       const space = stored?.[profile] as Space | undefined;
@@ -54,7 +70,7 @@ export function saveSpaces(spaces: Spaces, testStorage = false) {
       return url ? [{key:tab.key,requested:url,savedTitle:tab.page?.title || tab.savedTitle,pinned:tab.pinned,group:tab.group}] : [];
     })}];
   }));
-  localStorage.setItem(testStorage ? key+".test" : key,JSON.stringify(data));
+  localStorage.setItem(sidebarStorageKey(testStorage),JSON.stringify(data));
 }
 
 export function moveGroup(groups: Group[], child: string, parent?: string) {
