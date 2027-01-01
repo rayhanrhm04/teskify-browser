@@ -1,0 +1,53 @@
+.responsive-shell.browser-shell {
+  display:flex; flex-direction:column; min-width:0; width:100%; height:100dvh;
+  padding:0; overflow:hidden; background:var(--rail); color:var(--ink);
+}
+.responsive-toolbar,.responsive-options,.responsive-footer,.responsive-card-head {
+  display:flex; align-items:center; gap:8px; flex:none; min-width:0;
+}
+.responsive-toolbar {padding:7px 10px; border-bottom:1px solid var(--line);}
+.responsive-toolbar form {display:flex; flex:1; min-width:100px; gap:6px;}
+.responsive-toolbar input {width:100%; min-width:0;}
+.responsive-tools {display:flex; align-items:center; flex-wrap:wrap; gap:6px;}
+.responsive-options {padding:6px 12px; flex-wrap:wrap; border-bottom:1px solid var(--line); font-size:12px;}
+.responsive-options label {display:inline-flex; align-items:center; gap:5px;}
+.responsive-options label[aria-disabled=true] {color:var(--muted);}
+.responsive-options input[type=checkbox] {accent-color:var(--accent);}
+.responsive-divider {border-inline-start:1px solid var(--line); padding-inline-start:8px;}
+.responsive-shell button,.responsive-shell input:not([type=checkbox]),.responsive-shell select {
+  font:inherit; color:var(--ink); border:1px solid var(--line); border-radius:7px; padding:5px 8px; background:var(--paper);
+}
+.responsive-shell button:not(:disabled):hover {background:var(--raised);}
+.responsive-shell button:disabled {opacity:.5;}
+.responsive-shell button[aria-expanded=true] {background:var(--selection);}
+.responsive-shell .window-controls button {border:none;background:transparent;}
+.responsive-shell input:focus-visible,.responsive-shell select:focus-visible,.responsive-shell button:focus-visible,.responsive-canvas:focus-visible {
+  outline:2px solid var(--accent); outline-offset:1px;
+}
+.responsive-canvas {flex:1; min-height:0; overflow:auto; padding:12px; scrollbar-gutter:stable;}
+.responsive-track {display:flex; align-items:flex-start; gap:12px; width:max-content; min-height:100%;}
+.responsive-card {min-width:210px; flex:none; border:1px solid var(--line); border-radius:10px; background:var(--paper);}
+.responsive-card-head {padding:6px; justify-content:space-between; min-height:34px;}
+.responsive-card-head>span {min-width:0; display:grid; gap:2px; padding-inline-start:3px;}
+.responsive-card-head strong {overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px;}
+.responsive-card-head small,.responsive-muted {color:var(--muted);font-size:11px;}
+.responsive-card-head>div {display:flex; gap:3px; flex:none;}
+.responsive-card-head button {padding:4px; display:grid; place-items:center; border-color:transparent;background:transparent;}
+.responsive-card-head button svg {width:14px;height:14px;}
+.responsive-emulation {display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:8px; border-block:1px solid var(--line);}
+.responsive-emulation label {display:grid; gap:4px; min-width:0; font-size:12px;}
+.responsive-emulation :is(input,select) {width:100%;min-width:0;}
+.responsive-emulation .responsive-check {display:flex;align-items:center;}
+.responsive-emulation .responsive-check input {width:auto;}
+.responsive-emulation .wide {grid-column:1/-1;}
+.responsive-screen {display:grid; place-items:center; margin-inline:auto; border-radius:0 0 9px 9px; background:var(--inset,#80808015); overflow:hidden;}
+.responsive-screen p {margin:8px; text-align:center; font-size:12px; color:var(--muted);}
+.responsive-screen .responsive-device-error {color:var(--ink);}
+.responsive-footer {padding:5px 12px; min-height:29px; border-top:1px solid var(--line); font-size:12px; color:var(--muted);}
+.responsive-message {padding:5px 12px; margin:0; flex:none; font-size:12px; color:var(--ink); border-bottom:1px solid var(--line);}
+.responsive-placeholder {color:var(--muted);font-size:13px;}
+@media(max-width:850px) {
+  .responsive-toolbar {flex-wrap:wrap;}
+  .responsive-toolbar form {order:3; flex-basis:100%;}
+  .responsive-options {max-height:112px; overflow:auto;}
+}

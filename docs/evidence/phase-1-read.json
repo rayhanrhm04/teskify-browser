@@ -1,0 +1,9 @@
+{
+  "bookmarkDelete": true,
+  "historyDelete": true,
+  "mode": "read",
+  "passed": true,
+  "restartBookmark": true,
+  "restartHistoryAndSearch": true,
+  "restartSettings": true
+}

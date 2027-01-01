@@ -1,0 +1,27 @@
+{
+  "bookmarkAndHistoryImport": true,
+  "bookmarkExportVerified": true,
+  "customSearchValidatedAndEncoded": true,
+  "downloadProgressCancelAndComplete": true,
+  "errors": {},
+  "mode": "productivity",
+  "nativeFindAndFullscreen": true,
+  "passed": true,
+  "pdfFileVerified": true,
+  "permissionWriteAndReset": true,
+  "profileAndOriginDataClearing": true,
+  "protectSleepResumeAndUnload": true,
+  "realResourceCounters": true,
+  "reopenAndDuplicateThroughMenu": true,
+  "resources": {
+    "cpu": 1.05636192872961,
+    "missing": 0,
+    "privateBytes": 443379712,
+    "processes": 7,
+    "workingBytes": 516444160
+  },
+  "runtime": "159.0.4402.78",
+  "runtimeAbout": true,
+  "settingsSearchAndCategory": true,
+  "zoomAndPdf": true
+}

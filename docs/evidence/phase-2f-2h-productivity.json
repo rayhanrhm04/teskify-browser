@@ -1,0 +1,73 @@
+{
+  "bookmarkAndHistoryImport": true,
+  "bookmarkExportVerified": true,
+  "customSearchValidatedAndEncoded": true,
+  "downloadProgressCancelAndComplete": true,
+  "errors": {},
+  "inspectorBoundedDeltasAndIndependentClear": true,
+  "inspectorDockAndPerTabSelection": true,
+  "mode": "productivity",
+  "nativeFindAndFullscreen": true,
+  "passed": true,
+  "pdfFileVerified": true,
+  "permissionWriteAndReset": true,
+  "profileAndOriginDataClearing": true,
+  "protectSleepResumeAndUnload": true,
+  "qaCookieScopeUserAgentAndEnvironment": true,
+  "qaLateRedirectAfterClear": true,
+  "qaNetworkDetailsAndConsoleCapture": true,
+  "qaResponsiveDimensionsScaleTouchAndReset": true,
+  "qaResponsiveMeasurements": {
+    "initial": {
+      "dpr": 1,
+      "height": 766,
+      "landscape": true,
+      "screenWidth": 1920,
+      "touch": 0,
+      "width": 940
+    },
+    "landscape": {
+      "dpr": 2,
+      "height": 390,
+      "landscape": true,
+      "screenWidth": 680,
+      "touch": 1,
+      "width": 680
+    },
+    "phone": {
+      "dpr": 2,
+      "height": 680,
+      "landscape": false,
+      "screenWidth": 390,
+      "touch": 1,
+      "width": 390
+    },
+    "restored": {
+      "dpr": 1,
+      "height": 766,
+      "landscape": true,
+      "screenWidth": 1920,
+      "touch": 0,
+      "width": 940
+    }
+  },
+  "qaTesterIsolationCachePrivacyAndHardReload": true,
+  "qaUserAgentHints": {
+    "before": true,
+    "during": false,
+    "restored": true
+  },
+  "realResourceCounters": true,
+  "reopenAndDuplicateThroughMenu": true,
+  "resources": {
+    "cpu": 0.3653133170159272,
+    "missing": 0,
+    "privateBytes": 474165248,
+    "processes": 7,
+    "workingBytes": 567746560
+  },
+  "runtime": "159.0.4402.78",
+  "runtimeAbout": true,
+  "settingsSearchAndCategory": true,
+  "zoomAndPdf": true
+}

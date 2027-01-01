@@ -1,0 +1,4 @@
+{
+  "exitCode": 101,
+  "diagnostic": "thread 'main' (27160) panicked at C:\\Users\\user\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\tauri-2.13.1\\src\\app.rs:1573:11:\nFailed to setup app: runtime error: Could not find the webview runtime, make sure it is installed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+}

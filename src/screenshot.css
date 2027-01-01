@@ -1,0 +1,23 @@
+.screenshot-dialog {
+  width:min(1080px,calc(100% - 32px)); max-width:none; max-height:calc(100% - 32px);
+  padding:0; overflow:auto; color:var(--ink); background:var(--paper);
+  border:1px solid var(--line); border-radius:12px;
+}
+.screenshot-dialog::backdrop {background:#0009;}
+.screenshot-desktop {width:min(1560px,calc(100% - 24px));}
+.screenshot-heading,.screenshot-footer {display:flex; align-items:center; gap:8px; padding:12px 16px;}
+.screenshot-heading {justify-content:space-between;}
+.screenshot-heading h2 {font-size:17px; margin:0;}
+.screenshot-heading p,.screenshot-footer output {color:var(--muted); font-size:12px;}
+.screenshot-heading p {margin:4px 0 0;}
+.screenshot-stage {display:grid; place-items:center; padding:12px; background:var(--rail); border-block:1px solid var(--line);}
+.screenshot-image {position:relative; max-width:100%; overflow:hidden; cursor:crosshair; touch-action:none; user-select:none;}
+.screenshot-image img {display:block; max-width:100%; max-height:calc(100dvh - 194px); pointer-events:none;}
+.screenshot-outline {position:absolute; border:1px solid #fff; box-shadow:0 0 0 1px #000,0 0 0 300vmax #0008; pointer-events:none;}
+.screenshot-footer {flex-wrap:wrap;}
+.screenshot-footer output {margin-right:auto; font-variant-numeric:tabular-nums;}
+.screenshot-dialog button {padding:6px 10px; border:1px solid var(--line); border-radius:var(--radius); background:var(--rail); color:var(--ink);}
+.screenshot-dialog button:not(:disabled):hover {background:var(--raised);}
+.screenshot-dialog button.screenshot-copy {background:var(--ink); color:var(--paper);}
+.screenshot-dialog button.screenshot-copy:not(:disabled):hover {opacity:.86;}
+.screenshot-error {margin:0; padding:8px 16px; color:var(--alert); background:var(--alert-surface); font-size:13px;}

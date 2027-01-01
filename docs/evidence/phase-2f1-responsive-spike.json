@@ -1,0 +1,51 @@
+{
+  "completed": true,
+  "controllersDestroyed": true,
+  "isolated": {
+    "cookies": "",
+    "data": null,
+    "source": null
+  },
+  "leftClip": [
+    95,
+    0,
+    215,
+    352
+  ],
+  "nativeClickCount": 1,
+  "originalRetained": true,
+  "passed": true,
+  "phone": {
+    "dpr": 2,
+    "height": 640,
+    "wide": false,
+    "width": 390
+  },
+  "phoneAfterScroll": {
+    "dpr": 2,
+    "height": 640,
+    "wide": false,
+    "width": 390
+  },
+  "rightClip": [
+    0,
+    0,
+    240,
+    512
+  ],
+  "runtime": {
+    "runtime": "159.0.4402.78",
+    "version": "0.1.0"
+  },
+  "shared": {
+    "cookies": "spikePreview=phone",
+    "data": "phone",
+    "source": null
+  },
+  "tablet": {
+    "dpr": 1,
+    "height": 1024,
+    "wide": true,
+    "width": 768
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "baseline": {
+    "cpu": null,
+    "missing": 0,
+    "privateBytes": 160276480,
+    "processes": 7,
+    "workingBytes": 367529984
+  },
+  "cases": [
+    {
+      "afterExit": {
+        "cpu": 1.987324873752405,
+        "missing": 0,
+        "privateBytes": 292282368,
+        "processes": 7,
+        "workingBytes": 450060288
+      },
+      "allHwndDestroyed": true,
+      "clicks": 3,
+      "closeMs": 445,
+      "devices": 1,
+      "idle": {
+        "cpu": 11.262430118873597,
+        "missing": 0,
+        "privateBytes": 459022336,
+        "processes": 12,
+        "workingBytes": 754073600
+      },
+      "inputP50Ms": 22.296699999999998,
+      "inputP95Ms": 23.047,
+      "limitAttemptBlocked": true,
+      "originalPreserved": true,
+      "passed": true,
+      "qaDataFolderReleased": true,
+      "readyMs": [
+        720
+      ],
+      "reloadMs": 19,
+      "reloadsCompleted": 1,
+      "scrollLayoutP95Ms": 3.7436000000000003,
+      "workload": {
+        "cpu": 2.5833414898035305,
+        "missing": 0,
+        "privateBytes": 468246528,
+        "processes": 12,
+        "workingBytes": 764399616
+      }
+    },
+    {
+      "afterExit": {
+        "cpu": 0.8989804842124642,
+        "missing": 0,
+        "privateBytes": 287830016,
+        "processes": 7,
+        "workingBytes": 447713280
+      },
+      "allHwndDestroyed": true,
+      "clicks": 6,
+      "closeMs": 471,
+      "devices": 2,
+      "idle": {
+        "cpu": 1.0768957243138926,
+        "missing": 0,
+        "privateBytes": 511442944,
+        "processes": 13,
+        "workingBytes": 839430144
+      },
+      "inputP50Ms": 23.1291,
+      "inputP95Ms": 25.816300000000002,
+      "limitAttemptBlocked": true,
+      "originalPreserved": true,
+      "passed": true,
+      "qaDataFolderReleased": true,
+      "readyMs": [
+        586,
+        928
+      ],
+      "reloadMs": 30,
+      "reloadsCompleted": 2,
+      "scrollLayoutP95Ms": 11.5463,
+      "workload": {
+        "cpu": 5.22355158309333,
+        "missing": 0,
+        "privateBytes": 532512768,
+        "processes": 13,
+        "workingBytes": 863535104
+      }
+    },
+    {
+      "afterExit": {
+        "cpu": 0.8626420739750609,
+        "missing": 0,
+        "privateBytes": 279502848,
+        "processes": 7,
+        "workingBytes": 446410752
+      },
+      "allHwndDestroyed": true,
+      "clicks": 12,
+      "closeMs": 2746,
+      "devices": 4,
+      "idle": {
+        "cpu": 7.071510737187943,
+        "missing": 0,
+        "privateBytes": 655708160,
+        "processes": 15,
+        "workingBytes": 994988032
+      },
+      "inputP50Ms": 23.0641,
+      "inputP95Ms": 25.961000000000002,
+      "limitAttemptBlocked": true,
+      "originalPreserved": true,
+      "passed": true,
+      "qaDataFolderReleased": true,
+      "readyMs": [
+        612,
+        998,
+        1258,
+        1776
+      ],
+      "reloadMs": 65,
+      "reloadsCompleted": 4,
+      "scrollLayoutP95Ms": 17.9807,
+      "workload": {
+        "cpu": 7.334798884828913,
+        "missing": 0,
+        "privateBytes": 688549888,
+        "processes": 15,
+        "workingBytes": 1026420736
+      }
+    },
+    {
+      "afterExit": {
+        "cpu": 2.6145047558266574,
+        "missing": 0,
+        "privateBytes": 285204480,
+        "processes": 7,
+        "workingBytes": 470458368
+      },
+      "allHwndDestroyed": true,
+      "clicks": 18,
+      "closeMs": 1606,
+      "devices": 6,
+      "idle": {
+        "cpu": 8.855317131303613,
+        "missing": 0,
+        "privateBytes": 761204736,
+        "processes": 17,
+        "workingBytes": 1176039424
+      },
+      "inputP50Ms": 25.6719,
+      "inputP95Ms": 38.788999999999994,
+      "limitAttemptBlocked": true,
+      "originalPreserved": true,
+      "passed": true,
+      "qaDataFolderReleased": true,
+      "readyMs": [
+        2755,
+        9216,
+        11496,
+        11982,
+        13655,
+        14383
+      ],
+      "reloadMs": 123,
+      "reloadsCompleted": 6,
+      "scrollLayoutP95Ms": 36.5295,
+      "workload": {
+        "cpu": 15.228872075701142,
+        "missing": 0,
+        "privateBytes": 811069440,
+        "processes": 17,
+        "workingBytes": 1202307072
+      }
+    }
+  ],
+  "completed": true,
+  "fixture": "550 article elements per live device, three native clicks per device, and group reload",
+  "inputP95CeilingMs": 350,
+  "passed": true,
+  "privateBytesCeiling": 1572864000,
+  "runtime": {
+    "runtime": "159.0.4402.78",
+    "version": "0.1.0"
+  },
+  "storage": "production workspace data folder, isolated named profiles",
+  "supportedLimitOnTestMachine": 6
+}

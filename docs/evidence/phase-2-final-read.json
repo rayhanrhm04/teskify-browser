@@ -1,0 +1,14 @@
+{
+  "bookmarkDelete": true,
+  "historyDelete": true,
+  "mode": "read",
+  "passed": true,
+  "restartBookmark": true,
+  "restartDarkAppearance": true,
+  "restartEnvironment": true,
+  "restartHistoryAndSearch": true,
+  "restartPersistentCookieAndSiteStorage": true,
+  "restartPinnedFavoritesAndGroups": true,
+  "restartProfileTheme": true,
+  "restartSettings": true
+}

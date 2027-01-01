@@ -1,0 +1,9 @@
+{
+  "errors": {},
+  "incognitoControllerAndPrivateLabel": true,
+  "mode": "private",
+  "passed": true,
+  "privateEvidencePathDenied": true,
+  "privateHistoryEmpty": true,
+  "storageSharedWithinPrivateSession": true
+}

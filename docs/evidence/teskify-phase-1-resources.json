@@ -1,0 +1,243 @@
+{
+  "passed": true,
+  "windows": "10.0.26300.0",
+  "logicalProcessors": 12,
+  "binary": "Windows debug build",
+  "criteria": "45 clean closes; zero open views at idle and settled checkpoints; settled private bytes within max(64 MiB, 20%) of first warmed cycle; measurable CPU under load; all sampled processes exit gracefully",
+  "closeChecks": {
+    "closed": 45,
+    "destroyed": 45,
+    "error": null,
+    "listenersRemoved": 405,
+    "passed": true,
+    "rounds": 8,
+    "tabsPerRound": 5
+  },
+  "privateDriftMiB": -9.17,
+  "peakSettledDriftMiB": 45.55,
+  "allowedPrivateDriftMiB": 65.22,
+  "gracefulExit": true,
+  "remainingProcessIds": [],
+  "samples": [
+    {
+      "stage": "idle",
+      "cycle": 0,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 195.46,
+      "workingSetMiB": 346.62,
+      "cpuPercent": 2.415,
+      "cpuCorePercent": 28.98,
+      "elapsedSampleSeconds": 1.294
+    },
+    {
+      "stage": "one-tab",
+      "cycle": 0,
+      "activeViews": 1,
+      "processes": 7,
+      "privateMiB": 280.43,
+      "workingSetMiB": 441.96,
+      "cpuPercent": 0.911,
+      "cpuCorePercent": 10.93,
+      "elapsedSampleSeconds": 1.286
+    },
+    {
+      "stage": "five-tabs",
+      "cycle": 0,
+      "activeViews": 5,
+      "processes": 11,
+      "privateMiB": 510.27,
+      "workingSetMiB": 768.64,
+      "cpuPercent": 0.593,
+      "cpuCorePercent": 7.11,
+      "elapsedSampleSeconds": 1.318
+    },
+    {
+      "stage": "settled",
+      "cycle": 0,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 303.96,
+      "workingSetMiB": 377.84,
+      "cpuPercent": 0.099,
+      "cpuCorePercent": 1.19,
+      "elapsedSampleSeconds": 1.319
+    },
+    {
+      "stage": "five-tabs",
+      "cycle": 1,
+      "activeViews": 5,
+      "processes": 11,
+      "privateMiB": 571.64,
+      "workingSetMiB": 793.39,
+      "cpuPercent": 0.397,
+      "cpuCorePercent": 4.76,
+      "elapsedSampleSeconds": 1.312
+    },
+    {
+      "stage": "settled",
+      "cycle": 1,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 326.08,
+      "workingSetMiB": 387.27,
+      "cpuPercent": 0.202,
+      "cpuCorePercent": 2.42,
+      "elapsedSampleSeconds": 1.29
+    },
+    {
+      "stage": "five-tabs",
+      "cycle": 2,
+      "activeViews": 5,
+      "processes": 11,
+      "privateMiB": 571.71,
+      "workingSetMiB": 796.94,
+      "cpuPercent": 0.0,
+      "cpuCorePercent": 0.0,
+      "elapsedSampleSeconds": 1.3
+    },
+    {
+      "stage": "settled",
+      "cycle": 2,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 337.48,
+      "workingSetMiB": 390.52,
+      "cpuPercent": 0.706,
+      "cpuCorePercent": 8.47,
+      "elapsedSampleSeconds": 1.291
+    },
+    {
+      "stage": "five-tabs",
+      "cycle": 3,
+      "activeViews": 5,
+      "processes": 11,
+      "privateMiB": 578.7,
+      "workingSetMiB": 797.4,
+      "cpuPercent": 0.3,
+      "cpuCorePercent": 3.6,
+      "elapsedSampleSeconds": 1.303
+    },
+    {
+      "stage": "settled",
+      "cycle": 3,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 325.87,
+      "workingSetMiB": 394.27,
+      "cpuPercent": 0.0,
+      "cpuCorePercent": 0.0,
+      "elapsedSampleSeconds": 1.293
+    },
+    {
+      "stage": "five-tabs",
+      "cycle": 4,
+      "activeViews": 5,
+      "processes": 11,
+      "privateMiB": 581.77,
+      "workingSetMiB": 802.2,
+      "cpuPercent": 0.0,
+      "cpuCorePercent": 0.0,
+      "elapsedSampleSeconds": 1.307
+    },
+    {
+      "stage": "settled",
+      "cycle": 4,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 330.62,
+      "workingSetMiB": 394.72,
+      "cpuPercent": 2.923,
+      "cpuCorePercent": 35.08,
+      "elapsedSampleSeconds": 1.292
+    },
+    {
+      "stage": "five-tabs",
+      "cycle": 5,
+      "activeViews": 5,
+      "processes": 11,
+      "privateMiB": 583.6,
+      "workingSetMiB": 796.46,
+      "cpuPercent": 1.391,
+      "cpuCorePercent": 16.69,
+      "elapsedSampleSeconds": 1.31
+    },
+    {
+      "stage": "settled",
+      "cycle": 5,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 308.61,
+      "workingSetMiB": 395.59,
+      "cpuPercent": 0.203,
+      "cpuCorePercent": 2.44,
+      "elapsedSampleSeconds": 1.28
+    },
+    {
+      "stage": "five-tabs",
+      "cycle": 6,
+      "activeViews": 5,
+      "processes": 11,
+      "privateMiB": 574.23,
+      "workingSetMiB": 800.85,
+      "cpuPercent": 1.204,
+      "cpuCorePercent": 14.45,
+      "elapsedSampleSeconds": 1.298
+    },
+    {
+      "stage": "settled",
+      "cycle": 6,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 318.34,
+      "workingSetMiB": 397.18,
+      "cpuPercent": 0.302,
+      "cpuCorePercent": 3.63,
+      "elapsedSampleSeconds": 1.292
+    },
+    {
+      "stage": "five-tabs",
+      "cycle": 7,
+      "activeViews": 5,
+      "processes": 11,
+      "privateMiB": 568.15,
+      "workingSetMiB": 799.41,
+      "cpuPercent": 0.799,
+      "cpuCorePercent": 9.59,
+      "elapsedSampleSeconds": 1.303
+    },
+    {
+      "stage": "settled",
+      "cycle": 7,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 371.63,
+      "workingSetMiB": 399.23,
+      "cpuPercent": 0.203,
+      "cpuCorePercent": 2.43,
+      "elapsedSampleSeconds": 1.285
+    },
+    {
+      "stage": "five-tabs",
+      "cycle": 8,
+      "activeViews": 5,
+      "processes": 11,
+      "privateMiB": 577.18,
+      "workingSetMiB": 808.95,
+      "cpuPercent": 0.2,
+      "cpuCorePercent": 2.4,
+      "elapsedSampleSeconds": 1.303
+    },
+    {
+      "stage": "settled",
+      "cycle": 8,
+      "activeViews": 0,
+      "processes": 6,
+      "privateMiB": 316.91,
+      "workingSetMiB": 400.98,
+      "cpuPercent": 0.604,
+      "cpuCorePercent": 7.24,
+      "elapsedSampleSeconds": 1.294
+    }
+  ]
+}

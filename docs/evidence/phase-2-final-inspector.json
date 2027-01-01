@@ -1,0 +1,55 @@
+{
+  "burstBoundedAndRecovered": true,
+  "closedInspector": {
+    "cpu": null,
+    "missing": 0,
+    "privateBytes": 292921344,
+    "processes": 7,
+    "workingBytes": 440487936
+  },
+  "consoleFilterResponsiveAfterBurst": true,
+  "dropped": {
+    "console": 9889,
+    "network": 2852
+  },
+  "filteredInspector": {
+    "cpu": 3.0470886618569692,
+    "missing": 0,
+    "privateBytes": 377708544,
+    "processes": 7,
+    "workingBytes": 519491584
+  },
+  "mode": "inspector",
+  "openInspector": {
+    "cpu": 0.540318665252098,
+    "missing": 0,
+    "privateBytes": 335708160,
+    "processes": 7,
+    "workingBytes": 473980928
+  },
+  "pageRemainsLive": true,
+  "passed": true,
+  "steady": {
+    "count": 16,
+    "p95Ms": 239,
+    "samplesMs": [
+      35,
+      35,
+      52,
+      59,
+      112,
+      112,
+      113,
+      114,
+      172,
+      173,
+      173,
+      175,
+      237,
+      237,
+      238,
+      239
+    ]
+  },
+  "steadyRenderWithinBudget": true
+}

@@ -1,0 +1,20 @@
+{
+  "backAndForwardState": true,
+  "bookmarkUpdate": true,
+  "fillsViewport": true,
+  "loadFailure": true,
+  "mode": "write",
+  "nativeBackAvailable": true,
+  "nestedGroupsPinnedTabsAndFavorites": true,
+  "passed": true,
+  "profileColorAndIntensity": true,
+  "profilesIsolateCookiesAndLocalStorage": true,
+  "profilesSeparateFavorites": true,
+  "profilesSeparateLibraries": true,
+  "reload": true,
+  "sidebarReflowsNativeViewport": true,
+  "stop": true,
+  "switchRetainsPersonalWorkspace": true,
+  "tabCreateReorderSwitchClose": true,
+  "urlAndQueryResolution": true
+}

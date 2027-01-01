@@ -1,0 +1,24 @@
+{
+  "productName": "Teskify",
+  "version": "0.1.0",
+  "identifier": "com.qara.phasezero",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{"label":"main","title":"Teskify","dragDropEnabled":false,"decorations":false,"width":1200,"height":840,"minWidth":560,"minHeight":420}],
+    "security": {
+      "capabilities": ["trusted-ui"],
+      "csp": "default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {"active":false,"icon":["icons/icon.ico"]}
+}
+
+
+
+
+

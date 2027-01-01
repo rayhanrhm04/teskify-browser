@@ -1,0 +1,2130 @@
+{
+  "activeFallback": true,
+  "captureDimensions": true,
+  "closedTabInaccessible": true,
+  "controllerVisibility": true,
+  "eventsA": [
+    {
+      "event": "navigation:starting",
+      "redirected": false
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "host": "127.0.0.1",
+      "level": "Document",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": "/",
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "upgrade-insecure-requests",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "BB029ACD370D7A0D327EF3A6A6C3E825",
+      "resource": "Document",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.270487,
+      "traceKey": 1,
+      "url": "http://127.0.0.1:4317/"
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "extraRequestHeaders": [
+        {
+          "name": "accept",
+          "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/w"
+        },
+        {
+          "name": "accept-encoding",
+          "value": "[redacted]"
+        },
+        {
+          "name": "accept-language",
+          "value": "[redacted]"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "host",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-dest",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-mode",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-site",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-user",
+          "value": "[redacted]"
+        },
+        {
+          "name": "upgrade-insecure-requests",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        }
+      ],
+      "extraResponseHeaders": [
+        {
+          "name": "cache-control",
+          "value": "no-store"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "text/html"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "fixture": null,
+      "host": "127.0.0.1",
+      "level": "Document",
+      "message": null,
+      "method": null,
+      "mime": "text/html",
+      "path": "/",
+      "requestId": "BB029ACD370D7A0D327EF3A6A6C3E825",
+      "resource": "Document",
+      "responseHeaders": [
+        {
+          "name": "cache-control",
+          "value": "no-store"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "text/html"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223267.302863,
+      "timing": {
+        "connect": null,
+        "dns": null,
+        "tls": null,
+        "ttfb": 1.1530000000000005
+      },
+      "traceKey": 1,
+      "url": "http://127.0.0.1:4317/"
+    },
+    {
+      "event": "page:Started",
+      "https": false
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": "A",
+      "host": "127.0.0.1",
+      "level": "Fetch",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": "/sample",
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "10508.2",
+      "resource": "Fetch",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.310035,
+      "traceKey": 2,
+      "url": "http://127.0.0.1:4317/sample"
+    },
+    {
+      "bytes": null,
+      "console": "qara-console-A",
+      "event": "Runtime.consoleAPICalled",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": "info",
+      "message": "qara-console-A",
+      "method": null,
+      "mime": null,
+      "path": null,
+      "requestId": null,
+      "resource": "info",
+      "stack": [
+        {
+          "column": 12,
+          "function": "",
+          "line": 4,
+          "url": "http://127.0.0.1:4317/"
+        }
+      ],
+      "status": null,
+      "timestamp": 1798523109320.04,
+      "url": null
+    },
+    {
+      "bytes": 528,
+      "console": null,
+      "event": "Network.loadingFinished",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "previewAvailable": false,
+      "requestId": "BB029ACD370D7A0D327EF3A6A6C3E825",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.287886,
+      "traceKey": 1,
+      "url": null
+    },
+    {
+      "event": "page:Finished",
+      "https": false
+    },
+    {
+      "errorStatus": 0,
+      "event": "navigation:completed",
+      "success": true
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "host": "127.0.0.1",
+      "level": "Other",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": "/favicon-A.png",
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "10508.3",
+      "resource": "Other",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.320771,
+      "traceKey": 3,
+      "url": "http://127.0.0.1:4317/favicon-A.png"
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "extraRequestHeaders": [
+        {
+          "name": "accept",
+          "value": "*/*"
+        },
+        {
+          "name": "accept-encoding",
+          "value": "[redacted]"
+        },
+        {
+          "name": "accept-language",
+          "value": "[redacted]"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "host",
+          "value": "[redacted]"
+        },
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-dest",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-mode",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-site",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        }
+      ],
+      "extraResponseHeaders": [
+        {
+          "name": "cache-control",
+          "value": "no-store"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "text/plain"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "fixture": "A",
+      "host": "127.0.0.1",
+      "level": "Fetch",
+      "message": null,
+      "method": null,
+      "mime": "text/plain",
+      "path": "/sample",
+      "requestId": "10508.2",
+      "resource": "Fetch",
+      "responseHeaders": [
+        {
+          "name": "cache-control",
+          "value": "no-store"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "text/plain"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223267.324686,
+      "timing": {
+        "connect": null,
+        "dns": null,
+        "tls": null,
+        "ttfb": 0.701
+      },
+      "traceKey": 2,
+      "url": "http://127.0.0.1:4317/sample"
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "extraRequestHeaders": [
+        {
+          "name": "accept",
+          "value": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+        },
+        {
+          "name": "accept-encoding",
+          "value": "[redacted]"
+        },
+        {
+          "name": "accept-language",
+          "value": "[redacted]"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "host",
+          "value": "[redacted]"
+        },
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-dest",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-mode",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-site",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        }
+      ],
+      "extraResponseHeaders": [
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "image/png"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "fixture": null,
+      "host": "127.0.0.1",
+      "level": "Other",
+      "message": null,
+      "method": null,
+      "mime": "image/png",
+      "path": "/favicon-A.png",
+      "requestId": "10508.3",
+      "resource": "Other",
+      "responseHeaders": [
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "image/png"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223267.327859,
+      "timing": {
+        "connect": 0.993,
+        "dns": 0.01999999999999996,
+        "tls": null,
+        "ttfb": 0.6400000000000001
+      },
+      "traceKey": 3,
+      "url": "http://127.0.0.1:4317/favicon-A.png"
+    },
+    {
+      "bytes": 247,
+      "console": null,
+      "event": "Network.loadingFinished",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "previewAvailable": false,
+      "requestId": "10508.3",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.326986,
+      "traceKey": 3,
+      "url": null
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Runtime.exceptionThrown",
+      "exception": "qara-exception-A",
+      "fixture": null,
+      "host": null,
+      "level": "error",
+      "message": "Error: qara-exception-A at http://127.0.0.1:4317/",
+      "method": null,
+      "mime": null,
+      "path": null,
+      "requestId": null,
+      "resource": null,
+      "stack": [
+        {
+          "column": 29,
+          "function": "",
+          "line": 8,
+          "url": "http://127.0.0.1:4317/"
+        }
+      ],
+      "status": null,
+      "timestamp": 1798523109370.868,
+      "url": null
+    }
+  ],
+  "eventsB": [
+    {
+      "event": "navigation:starting",
+      "redirected": false
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "host": "127.0.0.1",
+      "level": "Document",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": "/",
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "upgrade-insecure-requests",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "DCD6EAFB62262A8D11BF9E3ADBF39E2F",
+      "resource": "Document",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.374884,
+      "traceKey": 1,
+      "url": "http://127.0.0.1:4317/"
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "extraRequestHeaders": [
+        {
+          "name": "accept",
+          "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/w"
+        },
+        {
+          "name": "accept-encoding",
+          "value": "[redacted]"
+        },
+        {
+          "name": "accept-language",
+          "value": "[redacted]"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "host",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-dest",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-mode",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-site",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-user",
+          "value": "[redacted]"
+        },
+        {
+          "name": "upgrade-insecure-requests",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        }
+      ],
+      "extraResponseHeaders": [
+        {
+          "name": "cache-control",
+          "value": "no-store"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "text/html"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "fixture": null,
+      "host": "127.0.0.1",
+      "level": "Document",
+      "message": null,
+      "method": null,
+      "mime": "text/html",
+      "path": "/",
+      "requestId": "DCD6EAFB62262A8D11BF9E3ADBF39E2F",
+      "resource": "Document",
+      "responseHeaders": [
+        {
+          "name": "cache-control",
+          "value": "no-store"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "text/html"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223267.382566,
+      "timing": {
+        "connect": null,
+        "dns": null,
+        "tls": null,
+        "ttfb": 0.5660000000000001
+      },
+      "traceKey": 1,
+      "url": "http://127.0.0.1:4317/"
+    },
+    {
+      "event": "page:Started",
+      "https": false
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": "B",
+      "host": "127.0.0.1",
+      "level": "Fetch",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": "/sample",
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "24288.2",
+      "resource": "Fetch",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.389566,
+      "traceKey": 2,
+      "url": "http://127.0.0.1:4317/sample"
+    },
+    {
+      "bytes": null,
+      "console": "qara-console-B",
+      "event": "Runtime.consoleAPICalled",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": "info",
+      "message": "qara-console-B",
+      "method": null,
+      "mime": null,
+      "path": null,
+      "requestId": null,
+      "resource": "info",
+      "stack": [
+        {
+          "column": 12,
+          "function": "",
+          "line": 4,
+          "url": "http://127.0.0.1:4317/"
+        }
+      ],
+      "status": null,
+      "timestamp": 1798523109399.448,
+      "url": null
+    },
+    {
+      "bytes": 528,
+      "console": null,
+      "event": "Network.loadingFinished",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "previewAvailable": false,
+      "requestId": "DCD6EAFB62262A8D11BF9E3ADBF39E2F",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.379091,
+      "traceKey": 1,
+      "url": null
+    },
+    {
+      "event": "page:Finished",
+      "https": false
+    },
+    {
+      "errorStatus": 0,
+      "event": "navigation:completed",
+      "success": true
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "extraRequestHeaders": [
+        {
+          "name": "accept",
+          "value": "*/*"
+        },
+        {
+          "name": "accept-encoding",
+          "value": "[redacted]"
+        },
+        {
+          "name": "accept-language",
+          "value": "[redacted]"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "host",
+          "value": "[redacted]"
+        },
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-dest",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-mode",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-site",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        }
+      ],
+      "extraResponseHeaders": [
+        {
+          "name": "cache-control",
+          "value": "no-store"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "text/plain"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "fixture": "B",
+      "host": "127.0.0.1",
+      "level": "Fetch",
+      "message": null,
+      "method": null,
+      "mime": "text/plain",
+      "path": "/sample",
+      "requestId": "24288.2",
+      "resource": "Fetch",
+      "responseHeaders": [
+        {
+          "name": "cache-control",
+          "value": "no-store"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "text/plain"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223267.396064,
+      "timing": {
+        "connect": null,
+        "dns": null,
+        "tls": null,
+        "ttfb": 0.529
+      },
+      "traceKey": 2,
+      "url": "http://127.0.0.1:4317/sample"
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "host": "127.0.0.1",
+      "level": "Other",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": "/favicon-B.png",
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "24288.3",
+      "resource": "Other",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.397885,
+      "traceKey": 3,
+      "url": "http://127.0.0.1:4317/favicon-B.png"
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "extraRequestHeaders": [
+        {
+          "name": "accept",
+          "value": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+        },
+        {
+          "name": "accept-encoding",
+          "value": "[redacted]"
+        },
+        {
+          "name": "accept-language",
+          "value": "[redacted]"
+        },
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "host",
+          "value": "[redacted]"
+        },
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-dest",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-mode",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-site",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        }
+      ],
+      "extraResponseHeaders": [
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "image/png"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "fixture": null,
+      "host": "127.0.0.1",
+      "level": "Other",
+      "message": null,
+      "method": null,
+      "mime": "image/png",
+      "path": "/favicon-B.png",
+      "requestId": "24288.3",
+      "resource": "Other",
+      "responseHeaders": [
+        {
+          "name": "connection",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-type",
+          "value": "image/png"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "keep-alive",
+          "value": "[redacted]"
+        },
+        {
+          "name": "transfer-encoding",
+          "value": "[redacted]"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223267.402946,
+      "timing": {
+        "connect": null,
+        "dns": null,
+        "tls": null,
+        "ttfb": 0.8630000000000001
+      },
+      "traceKey": 3,
+      "url": "http://127.0.0.1:4317/favicon-B.png"
+    },
+    {
+      "bytes": 247,
+      "console": null,
+      "event": "Network.loadingFinished",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "previewAvailable": false,
+      "requestId": "24288.3",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223267.40205,
+      "traceKey": 3,
+      "url": null
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Runtime.exceptionThrown",
+      "exception": "qara-exception-B",
+      "fixture": null,
+      "host": null,
+      "level": "error",
+      "message": "Error: qara-exception-B at http://127.0.0.1:4317/",
+      "method": null,
+      "mime": null,
+      "path": null,
+      "requestId": null,
+      "resource": null,
+      "stack": [
+        {
+          "column": 29,
+          "function": "",
+          "line": 8,
+          "url": "http://127.0.0.1:4317/"
+        }
+      ],
+      "status": null,
+      "timestamp": 1798523109451.091,
+      "url": null
+    }
+  ],
+  "externalIpc": "denied",
+  "httpsEvents": [
+    {
+      "event": "navigation:starting",
+      "redirected": false
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "host": "example.com",
+      "level": "Document",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": "/",
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "upgrade-insecure-requests",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "8B4770E697206E2F76D2171479978F54",
+      "resource": "Document",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223268.595101,
+      "traceKey": 1,
+      "url": "https://example.com/"
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "extraRequestHeaders": [
+        {
+          "name": "accept",
+          "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/w"
+        },
+        {
+          "name": "accept-encoding",
+          "value": "[redacted]"
+        },
+        {
+          "name": "accept-language",
+          "value": "[redacted]"
+        },
+        {
+          "name": "priority",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-dest",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-mode",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-site",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-user",
+          "value": "[redacted]"
+        },
+        {
+          "name": "upgrade-insecure-requests",
+          "value": "[redacted]"
+        }
+      ],
+      "extraResponseHeaders": [
+        {
+          "name": "age",
+          "value": "10911"
+        },
+        {
+          "name": "allow",
+          "value": "[redacted]"
+        },
+        {
+          "name": "alt-svc",
+          "value": "[redacted]"
+        },
+        {
+          "name": "cf-cache-status",
+          "value": "[redacted]"
+        },
+        {
+          "name": "cf-ray",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-encoding",
+          "value": "br"
+        },
+        {
+          "name": "content-type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "last-modified",
+          "value": "[redacted]"
+        },
+        {
+          "name": "priority",
+          "value": "[redacted]"
+        },
+        {
+          "name": "server",
+          "value": "[redacted]"
+        },
+        {
+          "name": "server-timing",
+          "value": "[redacted]"
+        }
+      ],
+      "fixture": null,
+      "host": "example.com",
+      "level": "Document",
+      "message": null,
+      "method": null,
+      "mime": "text/html",
+      "path": "/",
+      "requestId": "8B4770E697206E2F76D2171479978F54",
+      "resource": "Document",
+      "responseHeaders": [
+        {
+          "name": "age",
+          "value": "10911"
+        },
+        {
+          "name": "allow",
+          "value": "[redacted]"
+        },
+        {
+          "name": "alt-svc",
+          "value": "[redacted]"
+        },
+        {
+          "name": "cf-cache-status",
+          "value": "[redacted]"
+        },
+        {
+          "name": "cf-ray",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-encoding",
+          "value": "br"
+        },
+        {
+          "name": "content-type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "last-modified",
+          "value": "[redacted]"
+        },
+        {
+          "name": "priority",
+          "value": "[redacted]"
+        },
+        {
+          "name": "server",
+          "value": "[redacted]"
+        },
+        {
+          "name": "server-timing",
+          "value": "[redacted]"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223269.701339,
+      "timing": {
+        "connect": 22.90099999999984,
+        "dns": 1047.139,
+        "tls": 22.90099999999984,
+        "ttfb": 31.11999999999989
+      },
+      "traceKey": 1,
+      "url": "https://example.com/"
+    },
+    {
+      "event": "page:Started",
+      "https": true
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "host": "example.com",
+      "level": "Script",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": "/s.js",
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "22692.2",
+      "resource": "Script",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223269.704358,
+      "traceKey": 2,
+      "url": "https://example.com/s.js"
+    },
+    {
+      "bytes": 549,
+      "console": null,
+      "event": "Network.loadingFinished",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "previewAvailable": false,
+      "requestId": "8B4770E697206E2F76D2171479978F54",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223269.700245,
+      "traceKey": 1,
+      "url": null
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "extraRequestHeaders": [
+        {
+          "name": "accept",
+          "value": "*/*"
+        },
+        {
+          "name": "accept-encoding",
+          "value": "[redacted]"
+        },
+        {
+          "name": "accept-language",
+          "value": "[redacted]"
+        },
+        {
+          "name": "priority",
+          "value": "[redacted]"
+        },
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-dest",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-mode",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-fetch-site",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        }
+      ],
+      "extraResponseHeaders": [
+        {
+          "name": "age",
+          "value": "10727"
+        },
+        {
+          "name": "allow",
+          "value": "[redacted]"
+        },
+        {
+          "name": "alt-svc",
+          "value": "[redacted]"
+        },
+        {
+          "name": "cf-cache-status",
+          "value": "[redacted]"
+        },
+        {
+          "name": "cf-ray",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-encoding",
+          "value": "br"
+        },
+        {
+          "name": "content-type",
+          "value": "text/javascript; charset=utf-8"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "etag",
+          "value": "[redacted]"
+        },
+        {
+          "name": "last-modified",
+          "value": "[redacted]"
+        },
+        {
+          "name": "priority",
+          "value": "[redacted]"
+        },
+        {
+          "name": "server",
+          "value": "[redacted]"
+        }
+      ],
+      "fixture": null,
+      "host": "example.com",
+      "level": "Script",
+      "message": null,
+      "method": null,
+      "mime": "text/javascript",
+      "path": "/s.js",
+      "requestId": "22692.2",
+      "resource": "Script",
+      "responseHeaders": [
+        {
+          "name": "age",
+          "value": "10727"
+        },
+        {
+          "name": "allow",
+          "value": "[redacted]"
+        },
+        {
+          "name": "alt-svc",
+          "value": "[redacted]"
+        },
+        {
+          "name": "cf-cache-status",
+          "value": "[redacted]"
+        },
+        {
+          "name": "cf-ray",
+          "value": "[redacted]"
+        },
+        {
+          "name": "content-encoding",
+          "value": "br"
+        },
+        {
+          "name": "content-type",
+          "value": "text/javascript; charset=utf-8"
+        },
+        {
+          "name": "date",
+          "value": "[redacted]"
+        },
+        {
+          "name": "etag",
+          "value": "[redacted]"
+        },
+        {
+          "name": "last-modified",
+          "value": "[redacted]"
+        },
+        {
+          "name": "priority",
+          "value": "[redacted]"
+        },
+        {
+          "name": "server",
+          "value": "[redacted]"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223269.734271,
+      "timing": {
+        "connect": null,
+        "dns": null,
+        "tls": null,
+        "ttfb": 20.825000000000003
+      },
+      "traceKey": 2,
+      "url": "https://example.com/s.js"
+    },
+    {
+      "bytes": 1600,
+      "console": null,
+      "event": "Network.loadingFinished",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "previewAvailable": false,
+      "requestId": "22692.2",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223269.733047,
+      "traceKey": 2,
+      "url": null
+    },
+    {
+      "event": "page:Finished",
+      "https": true
+    },
+    {
+      "errorStatus": 0,
+      "event": "navigation:completed",
+      "success": true
+    }
+  ],
+  "isolatedEventsA": true,
+  "isolatedEventsB": true,
+  "navigationDenied:file:///C:/": true,
+  "navigationDenied:http://tauri.localhost/": true,
+  "navigationDenied:https://tauri.localhost/": true,
+  "navigationFailure": [
+    {
+      "event": "navigation:starting",
+      "redirected": false
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "host": "127.0.0.1",
+      "level": "Document",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": "/failure",
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "upgrade-insecure-requests",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-mobile",
+          "value": "[redacted]"
+        },
+        {
+          "name": "sec-ch-ua-platform",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "9050D9DC0934A6CF36B5AF514D54E6C5",
+      "resource": "Document",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223268.262254,
+      "traceKey": 1,
+      "url": "http://127.0.0.1:4317/failure"
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.loadingFailed",
+      "exception": null,
+      "failure": "net::ERR_EMPTY_RESPONSE",
+      "fixture": null,
+      "host": null,
+      "level": "Document",
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "requestId": "9050D9DC0934A6CF36B5AF514D54E6C5",
+      "resource": "Document",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223268.268618,
+      "traceKey": 1,
+      "url": null
+    },
+    {
+      "event": "page:Started",
+      "https": false
+    },
+    {
+      "bytes": 309334,
+      "console": null,
+      "event": "Network.loadingFinished",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "previewAvailable": false,
+      "requestId": "9050D9DC0934A6CF36B5AF514D54E6C5",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223268.321345,
+      "traceKey": 1,
+      "url": null
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": "Image",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": null,
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "15908.2",
+      "resource": "Image",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223268.33338,
+      "traceKey": 2,
+      "url": null
+    },
+    {
+      "bytes": null,
+      "cached": true,
+      "console": null,
+      "event": "Network.requestServedFromCache",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "requestId": "15908.2",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": null,
+      "traceKey": 2,
+      "url": null
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": "Image",
+      "message": null,
+      "method": null,
+      "mime": "image/png",
+      "path": null,
+      "requestId": "15908.2",
+      "resource": "Image",
+      "responseHeaders": [
+        {
+          "name": "content-type",
+          "value": "image/png"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223268.333454,
+      "timing": {
+        "connect": null,
+        "dns": null,
+        "tls": null,
+        "ttfb": null
+      },
+      "traceKey": 2,
+      "url": null
+    },
+    {
+      "bytes": 0,
+      "console": null,
+      "event": "Network.loadingFinished",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "previewAvailable": false,
+      "requestId": "15908.2",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223268.333465,
+      "traceKey": 2,
+      "url": null
+    },
+    {
+      "bytes": null,
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": "Image",
+      "message": null,
+      "method": "GET",
+      "mime": null,
+      "path": null,
+      "payloadAvailable": false,
+      "requestHeaders": [
+        {
+          "name": "referer",
+          "value": "[redacted]"
+        },
+        {
+          "name": "user-agent",
+          "value": "[redacted]"
+        }
+      ],
+      "requestId": "15908.3",
+      "resource": "Image",
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223268.334158,
+      "traceKey": 3,
+      "url": null
+    },
+    {
+      "bytes": null,
+      "cached": true,
+      "console": null,
+      "event": "Network.requestServedFromCache",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "requestId": "15908.3",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": null,
+      "traceKey": 3,
+      "url": null
+    },
+    {
+      "bytes": null,
+      "cached": false,
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": "Image",
+      "message": null,
+      "method": null,
+      "mime": "image/webp",
+      "path": null,
+      "requestId": "15908.3",
+      "resource": "Image",
+      "responseHeaders": [
+        {
+          "name": "content-type",
+          "value": "image/webp"
+        }
+      ],
+      "serviceWorker": false,
+      "stack": null,
+      "status": 200,
+      "target": "page",
+      "timestamp": 223268.334183,
+      "timing": {
+        "connect": null,
+        "dns": null,
+        "tls": null,
+        "ttfb": null
+      },
+      "traceKey": 3,
+      "url": null
+    },
+    {
+      "bytes": 0,
+      "console": null,
+      "event": "Network.loadingFinished",
+      "exception": null,
+      "fixture": null,
+      "host": null,
+      "level": null,
+      "message": null,
+      "method": null,
+      "mime": null,
+      "path": null,
+      "previewAvailable": false,
+      "requestId": "15908.3",
+      "resource": null,
+      "stack": null,
+      "status": null,
+      "target": "page",
+      "timestamp": 223268.334197,
+      "traceKey": 3,
+      "url": null
+    },
+    {
+      "event": "page:Finished",
+      "https": false
+    },
+    {
+      "errorStatus": 8,
+      "event": "navigation:completed",
+      "success": false
+    }
+  ],
+  "passed": true,
+  "screenshot": {
+    "file": "C:\\Users\\user\\AppData\\Local\\Temp\\teskify-smoke-ed8fa398-e02a-48dd-bce1-e95bafbdda15\\tab-0.png",
+    "height": 400,
+    "width": 390
+  },
+  "trustedIpc": true,
+  "untrustedIpc": true,
+  "viewport": {
+    "dpr": 1,
+    "height": 400,
+    "landscape": false,
+    "screenWidth": 1920,
+    "touch": 0,
+    "width": 390
+  }
+}

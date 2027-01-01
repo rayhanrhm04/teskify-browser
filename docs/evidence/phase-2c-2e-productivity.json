@@ -1,0 +1,31 @@
+{
+  "bookmarkAndHistoryImport": true,
+  "bookmarkExportVerified": true,
+  "customSearchValidatedAndEncoded": true,
+  "downloadProgressCancelAndComplete": true,
+  "errors": {},
+  "inspectorBoundedDeltasAndIndependentClear": true,
+  "inspectorDockAndPerTabSelection": true,
+  "mode": "productivity",
+  "nativeFindAndFullscreen": true,
+  "passed": true,
+  "pdfFileVerified": true,
+  "permissionWriteAndReset": true,
+  "profileAndOriginDataClearing": true,
+  "protectSleepResumeAndUnload": true,
+  "qaLateRedirectAfterClear": true,
+  "qaNetworkDetailsAndConsoleCapture": true,
+  "realResourceCounters": true,
+  "reopenAndDuplicateThroughMenu": true,
+  "resources": {
+    "cpu": 0.22724284690420343,
+    "missing": 0,
+    "privateBytes": 432488448,
+    "processes": 7,
+    "workingBytes": 537886720
+  },
+  "runtime": "159.0.4402.78",
+  "runtimeAbout": true,
+  "settingsSearchAndCategory": true,
+  "zoomAndPdf": true
+}

@@ -1,0 +1,32 @@
+{
+  "area": {
+    "center": [
+      36,
+      114,
+      72
+    ],
+    "height": 176,
+    "width": 216
+  },
+  "areaMatchesRasterAtZoom": true,
+  "cancelWritesNoFile": true,
+  "expiredHandleCannotSave": true,
+  "externalPageCannotInvokePrivilegedIpc": true,
+  "invalidCropRejected": true,
+  "mode": "capture",
+  "nativeViewHiddenOnlyDuringPreview": true,
+  "originalTabStillActive": true,
+  "passed": true,
+  "tabCannotChangeThroughOverlay": true,
+  "viewport": {
+    "center": [
+      36,
+      114,
+      72
+    ],
+    "height": 766,
+    "width": 940
+  },
+  "viewportPngMatchesPreview": true,
+  "zoomedPageDpr": 1.25
+}

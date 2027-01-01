@@ -1,0 +1,224 @@
+{
+  "cleanup": {
+    "first": {
+      "active": "tab-1",
+      "changed": true,
+      "closed": true,
+      "listenerCount": 11,
+      "listenersRemoved": 11,
+      "nativeWindowDestroyed": null,
+      "stateReleased": true
+    },
+    "second": {
+      "active": null,
+      "changed": true,
+      "closed": true,
+      "listenerCount": 11,
+      "listenersRemoved": 11,
+      "nativeWindowDestroyed": null,
+      "stateReleased": true
+    },
+    "spikeListenersRemoved": 7
+  },
+  "completed": true,
+  "results": {
+    "attachedTargetSessions": {
+      "elapsedMs": 471,
+      "result": {
+        "observed": {
+          "targets": [
+            {
+              "commandCompleted": true,
+              "consoleAttributedToSession": true,
+              "error": null,
+              "kind": "iframe"
+            },
+            {
+              "commandCompleted": true,
+              "consoleAttributedToSession": true,
+              "error": null,
+              "kind": "worker"
+            },
+            {
+              "commandCompleted": true,
+              "consoleAttributedToSession": true,
+              "error": null,
+              "kind": "iframe"
+            },
+            {
+              "commandCompleted": true,
+              "consoleAttributedToSession": true,
+              "error": null,
+              "kind": "worker"
+            }
+          ]
+        }
+      }
+    },
+    "bodyBudget": {
+      "elapsedMs": 25,
+      "result": {
+        "observed": {
+          "controlBytes": 131072,
+          "largePayloadEvictedOrRejected": true,
+          "runtimeError": "Class not registered (0x80070057)"
+        }
+      }
+    },
+    "burstBaseline": {
+      "elapsedMs": 252,
+      "result": {
+        "observed": {
+          "after": {
+            "cpu": null,
+            "missing": 0,
+            "privateBytes": 457113600,
+            "processes": 9,
+            "workingBytes": 615391232
+          },
+          "before": {
+            "cpu": 13.185751446766309,
+            "missing": 0,
+            "privateBytes": 446709760,
+            "processes": 9,
+            "workingBytes": 604192768
+          },
+          "burstMillis": 238,
+          "fixtureCompleted": true,
+          "recorderCount": 384,
+          "serializedSnapshotBytes": 102869,
+          "snapshotReadMicros": 4989
+        }
+      }
+    },
+    "cacheAndReload": {
+      "elapsedMs": 64,
+      "result": {
+        "observed": {
+          "disableHitsServer": true,
+          "hardReloadHitServer": true,
+          "normalCacheReused": true,
+          "reEnabledCache": true,
+          "workProfileUntouched": true
+        }
+      }
+    },
+    "consoleAndChildCoverage": {
+      "elapsedMs": 1219,
+      "result": {
+        "observed": {
+          "frameConsoleInDefaultSession": false,
+          "frameRequestsReceived": 1,
+          "levels": [
+            "log",
+            "info",
+            "warning",
+            "error",
+            "debug"
+          ],
+          "stackAvailable": true,
+          "workerConsoleInDefaultSession": false,
+          "workerRequestsReceived": 1
+        }
+      }
+    },
+    "cookieIdentityAndIsolation": {
+      "elapsedMs": 5,
+      "result": {
+        "observed": {
+          "created": true,
+          "deleted": true,
+          "edited": true,
+          "workProfileUntouched": true
+        }
+      }
+    },
+    "deviceMetricsAndCapture": {
+      "elapsedMs": 74,
+      "result": {
+        "observed": {
+          "capturePixels": [
+            240,
+            160
+          ],
+          "emulated": {
+            "dpr": 2,
+            "height": 640,
+            "touch": 2,
+            "width": 390
+          },
+          "initial": {
+            "dpr": 1,
+            "height": 766,
+            "touch": 0,
+            "width": 940
+          },
+          "restored": {
+            "dpr": 1,
+            "height": 766,
+            "touch": 0,
+            "width": 940
+          }
+        }
+      }
+    },
+    "networkAndWaterfall": {
+      "elapsedMs": 150,
+      "result": {
+        "observed": {
+          "bodyMatches": true,
+          "otherTabLeaked": false,
+          "postMatches": true,
+          "redirectFinalDurationMs": 126.82299999869429,
+          "redirectHopUsesSameId": true,
+          "redirectResourceTiming": true,
+          "requestExtraInfo": true,
+          "requestHeader": true,
+          "responseExtraInfo": true,
+          "responseHeader": true
+        }
+      }
+    },
+    "privacySettingScope": {
+      "elapsedMs": 128,
+      "result": {
+        "observed": {
+          "behaviorOnTrackingTrafficTested": false,
+          "restored": true,
+          "sameProfilePeerAlsoChanged": true,
+          "targetLevelChanged": true,
+          "workProfileUntouched": true
+        }
+      }
+    },
+    "serviceWorkerBypass": {
+      "elapsedMs": 49,
+      "result": {
+        "observed": {
+          "bypass": "server",
+          "controlled": true,
+          "original": "worker",
+          "restored": "worker",
+          "workProfile": "server"
+        }
+      }
+    },
+    "userAgentAndRestore": {
+      "elapsedMs": 74,
+      "result": {
+        "observed": {
+          "clientHintsPresentBefore": true,
+          "clientHintsPresentDuring": false,
+          "navigatorChanged": true,
+          "restored": true,
+          "serverHeaderChanged": true,
+          "workProfileUntouched": true
+        }
+      }
+    }
+  },
+  "runtime": {
+    "runtime": "159.0.4402.78",
+    "version": "0.1.0"
+  }
+}

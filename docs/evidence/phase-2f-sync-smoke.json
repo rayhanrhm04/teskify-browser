@@ -1,0 +1,46 @@
+{
+  "autoFollowsSecondDevice": true,
+  "autoFollowsSpaAndKeepsViewports": true,
+  "autoScrollFollowsFocusedDevice": true,
+  "autoSourceAndEnabledDefaults": true,
+  "clickAndTextOffInitially": true,
+  "deviceCapture": true,
+  "deviceSettingsIndependent": true,
+  "devices": {
+    "first": [
+      390,
+      844,
+      3
+    ],
+    "second": [
+      412,
+      915,
+      2
+    ]
+  },
+  "ephemeralAfterExit": true,
+  "exactlyOneClick": true,
+  "followNavigation": true,
+  "groupReloadResynchronizes": true,
+  "initialAddress": true,
+  "isolatedStorage": true,
+  "lazyReplacement": true,
+  "mode": "responsive",
+  "multiDeviceLive": true,
+  "optOutKeepsIndependentNavigationAndReload": true,
+  "originalTabRetained": true,
+  "passed": true,
+  "png": {
+    "height": 1830,
+    "saved": true,
+    "width": 824
+  },
+  "publicSiteControls": true,
+  "sameDefaultUserAgent": true,
+  "scrollFollowed": true,
+  "scrollPreservesViewport": true,
+  "sensitiveLinkNotMirrored": true,
+  "sharedPolicyExplicit": true,
+  "sourceReloadMirrored": true,
+  "unsafeControlNotMirrored": true
+}

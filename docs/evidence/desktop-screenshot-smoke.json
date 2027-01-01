@@ -1,0 +1,44 @@
+{
+  "area": {
+    "height": 104,
+    "sample": [
+      36,
+      114,
+      72
+    ],
+    "width": 216
+  },
+  "areaMatchesRasterAtZoom": true,
+  "cancelWritesNoFile": true,
+  "clipboardBitmapMatchesSelection": true,
+  "desktop": {
+    "height": 1280,
+    "previewHeight": 449,
+    "previewWidth": 1600,
+    "width": 4560
+  },
+  "desktopCameraOutsideAddressBar": true,
+  "desktopCaptureCoversLiveTab": true,
+  "desktopCaptureShowsVirtualScreen": true,
+  "desktopCopyShortcutReturnsToBrowser": true,
+  "expiredHandleCannotSave": true,
+  "externalPageCannotInvokePrivilegedIpc": true,
+  "invalidCropRejected": true,
+  "mode": "capture",
+  "nativeClipboardFixtureRoundTrip": null,
+  "nativeViewHiddenOnlyDuringPreview": true,
+  "originalTabStillActive": true,
+  "passed": true,
+  "tabCannotChangeThroughOverlay": true,
+  "viewport": {
+    "height": 451,
+    "sample": [
+      36,
+      114,
+      72
+    ],
+    "width": 940
+  },
+  "viewportPngMatchesPreview": true,
+  "zoomedPageDpr": 1.25
+}

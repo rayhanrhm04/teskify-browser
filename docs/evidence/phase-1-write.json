@@ -1,0 +1,14 @@
+{
+  "backAndForwardState": true,
+  "bookmarkUpdate": true,
+  "fillsViewport": true,
+  "loadFailure": true,
+  "mode": "write",
+  "nativeBackAvailable": true,
+  "passed": true,
+  "reload": true,
+  "sidebarReflowsNativeViewport": true,
+  "stop": true,
+  "tabCreateReorderSwitchClose": true,
+  "urlAndQueryResolution": true
+}

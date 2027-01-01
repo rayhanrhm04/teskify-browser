@@ -1,0 +1,267 @@
+{
+  "activeFallback": true,
+  "captureDimensions": true,
+  "closedTabInaccessible": true,
+  "controllerVisibility": true,
+  "eventsA": [
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "status": 200
+    },
+    {
+      "event": "page:Started",
+      "https": false
+    },
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": "A",
+      "status": null
+    },
+    {
+      "console": "qara-console-A",
+      "event": "Runtime.consoleAPICalled",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "event": "page:Finished",
+      "https": false
+    },
+    {
+      "errorStatus": 0,
+      "event": "navigation:completed",
+      "success": true
+    },
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": "A",
+      "status": 200
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "status": 200
+    },
+    {
+      "console": null,
+      "event": "Runtime.exceptionThrown",
+      "exception": "qara-exception-A",
+      "fixture": null,
+      "status": null
+    }
+  ],
+  "eventsB": [
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "status": 200
+    },
+    {
+      "event": "page:Started",
+      "https": false
+    },
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": "B",
+      "status": null
+    },
+    {
+      "console": "qara-console-B",
+      "event": "Runtime.consoleAPICalled",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "event": "page:Finished",
+      "https": false
+    },
+    {
+      "errorStatus": 0,
+      "event": "navigation:completed",
+      "success": true
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": "B",
+      "status": 200
+    },
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "status": 200
+    },
+    {
+      "console": null,
+      "event": "Runtime.exceptionThrown",
+      "exception": "qara-exception-B",
+      "fixture": null,
+      "status": null
+    }
+  ],
+  "externalIpc": "denied",
+  "httpsEvents": [
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "status": 200
+    },
+    {
+      "event": "page:Started",
+      "https": true
+    },
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "status": 200
+    },
+    {
+      "event": "page:Finished",
+      "https": true
+    },
+    {
+      "errorStatus": 0,
+      "event": "navigation:completed",
+      "success": true
+    }
+  ],
+  "isolatedEventsA": true,
+  "isolatedEventsB": true,
+  "navigationDenied:file:///C:/": true,
+  "navigationDenied:http://tauri.localhost/": true,
+  "navigationDenied:https://tauri.localhost/": true,
+  "navigationFailure": [
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "console": null,
+      "event": "Network.loadingFailed",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "event": "page:Started",
+      "https": false
+    },
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "status": 200
+    },
+    {
+      "console": null,
+      "event": "Network.requestWillBeSent",
+      "exception": null,
+      "fixture": null,
+      "status": null
+    },
+    {
+      "console": null,
+      "event": "Network.responseReceived",
+      "exception": null,
+      "fixture": null,
+      "status": 200
+    },
+    {
+      "event": "page:Finished",
+      "https": false
+    },
+    {
+      "errorStatus": 8,
+      "event": "navigation:completed",
+      "success": false
+    }
+  ],
+  "passed": true,
+  "screenshot": {
+    "file": "C:\\Users\\user\\AppData\\Local\\com.qara.phasezero\\tab-0.png",
+    "height": 400,
+    "width": 390
+  },
+  "trustedIpc": true,
+  "untrustedIpc": true,
+  "viewport": {
+    "dpr": 1,
+    "height": 400,
+    "width": 390
+  }
+}
