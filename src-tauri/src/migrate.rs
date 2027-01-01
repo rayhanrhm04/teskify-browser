@@ -1,6 +1,6 @@
 use std::{
     fs, io,
-    path::{Path, PathBuf},
+    path::Path,
 };
 
 pub(crate) const LEGACY_IDENTIFIER: &str = "com.qara.phasezero";
@@ -113,7 +113,10 @@ fn rename_legacy_profiles(root: &Path) -> io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::time::{SystemTime, UNIX_EPOCH};
+    use std::{
+        path::PathBuf,
+        time::{SystemTime, UNIX_EPOCH},
+    };
 
     fn temp_root() -> PathBuf {
         let stamp = SystemTime::now()

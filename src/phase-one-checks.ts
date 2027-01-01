@@ -123,6 +123,8 @@ export async function runBrowserSmoke(mode: 'write' | 'read') {
       await until(async () => tabs().map(tab => tab.title), titles => titles.includes('Fixture B') && titles.length === 2);
       require('targetBlankOpensTab', (await page()).url === urlB);
       await clickable('button[aria-label="Close Fixture B"]');
+      await until(async () => tabs().map(tab => tab.title), titles => titles.length === 1 && titles[0] === 'Popup fixture');
+      await ready(fixture+'popup');
       await browser('navigate', {url:urlB});
       await ready(urlB);
 
