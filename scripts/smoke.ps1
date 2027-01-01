@@ -1,6 +1,7 @@
-param([int]$TimeoutSeconds = 90, [ValidateSet('zero','write','read','productivity','private','responsive','capture','inspector')] [string]$Phase = 'zero', [string]$Binary)
+﻿param([int]$TimeoutSeconds = 90, [ValidateSet('zero','write','read','productivity','private','responsive','capture','inspector')] [string]$Phase = 'zero', [string]$Binary)
 
 $ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 $project = Split-Path -Parent $PSScriptRoot
 $binary = if ($Binary) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Binary) } else { Join-Path $project 'src-tauri/target/debug/teskify.exe' }
 $reportName = switch ($Phase) {
