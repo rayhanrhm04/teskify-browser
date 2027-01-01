@@ -209,12 +209,18 @@ export async function runBrowserSmoke(mode: 'write' | 'read') {
         .find(button => button.textContent==='Open Responsive Workspace'), Boolean);
       require('responsiveWorkspaceEntry', !workspace!.disabled);
       (await findInspectorTab('Capture & Bug Report'))!.click();
-      const bug = await until(async () => document.querySelector<HTMLInputElement>('.inspector-form input[maxlength="160"]'), Boolean);
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(bug,'Teskify fixture report');
-      bug!.dispatchEvent(new Event('input',{bubbles:true}));
-      bug!.form!.requestSubmit();
-      const saved = await until(async () => document.querySelector('.inspector-output')?.textContent, message => !!message?.startsWith('Saved report: '));
-      results.inspectorReportFile = saved!.slice('Saved report: '.length);
+      const newReport = await until(async () => Array.from(document.querySelectorAll<HTMLButtonElement>('.inspector-capture-actions button'))
+        .find(button => button.textContent?.includes('New bug report')), button => !!button && !button.disabled);
+      newReport!.click();
+      const summary = await until(async () => document.querySelector<HTMLInputElement>('.bug-editor input'), Boolean);
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(summary,'Teskify fixture report');
+      summary!.dispatchEvent(new Event('input',{bubbles:true}));
+      await until(async () => summary!.value, value => value === 'Teskify fixture report');
+      (await until(async () => document.querySelector<HTMLButtonElement>('.bug-editor button[type="submit"]'), button => !!button && !button.disabled))!.click();
+      await until(async () => document.querySelector('.bug-content h2')?.textContent, value => value === 'Teskify fixture report');
+      const saved = (await browser('bug-reports',{profile:'personal'})).rows.find(row => row.title === 'Teskify fixture report');
+      require('inspectorSavedBugReport', !!saved);
+      results.inspectorReportFile = 'BUG-' + saved!.id;
     } else {
       require('restartEnvironment', (await browser('qa-environments',{profile:'personal'})).staging === fixture+'qa-tools' &&
         !(await browser('qa-environments',{profile:'work'})).staging);
