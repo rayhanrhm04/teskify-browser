@@ -119,18 +119,27 @@ createServer((req, res) => {
       </script>`);
     return;
   }
+  if (url.pathname === '/popup') {
+    res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
+    res.end(`<!doctype html><meta charset="utf-8"><title>Popup fixture</title>
+    <body>
+      <h1>Popup fixture</h1>
+      <a id="popup" href="/?tab=B" target="_blank" style="position:absolute;left:100px;top:120px;display:inline-block;width:80px;height:24px">Open B</a>
+    </body>`);
+    return;
+  }
   if (url.pathname === '/profile') {
     const set = url.searchParams.get('set') === 'personal';
     res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
     res.end(`<!doctype html><title>Checking profile</title><h1>Profile storage fixture</h1>
     <script>
     if (${set}) {
-      document.cookie = 'qara_profile_smoke=personal; Path=/; Max-Age=600; SameSite=Lax';
-      localStorage.setItem('qara_profile_smoke', 'personal');
+      document.cookie = 'teskify_profile_smoke=personal; Path=/; Max-Age=600; SameSite=Lax';
+      localStorage.setItem('teskify_profile_smoke', 'personal');
     }
-    document.title = document.cookie.includes('qara_profile_smoke=personal') && localStorage.getItem('qara_profile_smoke') === 'personal'
+    document.title = document.cookie.includes('teskify_profile_smoke=personal') && localStorage.getItem('teskify_profile_smoke') === 'personal'
       ? 'Personal data present'
-      : document.cookie.includes('qara_profile_smoke=personal') || localStorage.getItem('qara_profile_smoke') ? 'Partial leak' : 'Clean profile';
+      : document.cookie.includes('teskify_profile_smoke=personal') || localStorage.getItem('teskify_profile_smoke') ? 'Partial leak' : 'Clean profile';
     </script>`);
     return;
   }
@@ -158,10 +167,10 @@ createServer((req, res) => {
   }
   res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
   res.end(`<!doctype html><meta charset="utf-8"><title>Fixture ${tab}</title><link rel="icon" href="/favicon-${tab}.png">
-    <body style="background:${tab === 'A' ? '#cee3ff' : '#f8dcba'}"><h1>Qara fixture ${tab}</h1>
+    <body style="background:${tab === 'A' ? '#cee3ff' : '#f8dcba'}"><h1>Teskify fixture ${tab}</h1>
     <script>
     fetch('/sample?tab=${tab}');
-    console.info('qara-console-${tab}');
+    console.info('teskify-console-${tab}');
     ${url.searchParams.has('qa-clear') ? `
       fetch('/qa-delayed-redirect').then(response=>response.arrayBuffer()).then(()=>console.info('qa-clear-finished'));
     ` : ''}
@@ -186,6 +195,6 @@ createServer((req, res) => {
       }
     ` : ''}
     ${url.searchParams.has('burst') ? "for (let i=0; i<200; i++) console.debug('fixture-burst',i);" : ''}
-    setTimeout(() => { throw new Error('qara-exception-${tab}'); }, 50);
+    setTimeout(() => { throw new Error('teskify-exception-${tab}'); }, 50);
     </script>`);
-}).listen(4317, '127.0.0.1', () => console.log('Qara fixture on 127.0.0.1:4317'));
+}).listen(4317, '127.0.0.1', () => console.log('Teskify fixture on 127.0.0.1:4317'));

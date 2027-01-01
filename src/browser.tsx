@@ -609,6 +609,56 @@ export function BrowserShell({restore = true, testStorage = false, initialAppear
     return () => window.removeEventListener('keydown', shortcuts);
   });
 
+  const [popupQueue, setPopupQueue] = useState<{source:string; url:string; profile:Profile}[]>([]);
+  const openingPopup = useRef(false);
+
+  useEffect(() => {
+    if (responsive) return;
+    let live = true;
+    let timer: ReturnType<typeof setTimeout>;
+    async function poll() {
+      try {
+        const pending = await browser('pending-windows');
+        if (live && pending.length) setPopupQueue(current => [...current, ...pending]);
+      } catch {
+        // Keep polling if a popup arrives while the shell is switching tabs or profiles.
+      }
+      if (live) timer = setTimeout(poll, 200);
+    }
+    void poll();
+    return () => { live = false; clearTimeout(timer); };
+  }, [responsive]);
+
+  useEffect(() => {
+    const item = popupQueue[0];
+    if (!item || responsive || openingPopup.current || locked.current || busy) return;
+    if (item.profile !== profile) {
+      void perform(() => changeProfile(item.profile));
+      return;
+    }
+    openingPopup.current = true;
+    void perform(async () => {
+      try {
+        if (item.url === 'about:blank') {
+          if (tabs.length >= 24) setFeedback('Close a tab before opening another.');
+          else await addTab();
+          return;
+        }
+        if (tabs.length >= 24) {
+          const source = tabs.find(tab => tab.view === item.source);
+          const target = source?.view ?? view;
+          if (target) await browser('navigate', {id: target, url: item.url});
+          else setFeedback('Close a tab before opening another.');
+          return;
+        }
+        await insertTab({key: 0, requested: item.url});
+      } finally {
+        openingPopup.current = false;
+        setPopupQueue(current => current.slice(1));
+      }
+    });
+  }, [popupQueue, profile, responsive, tabs, view, busy]);
+
   function renderTab(item: Tab) {
     const index = tabs.indexOf(item);
     return <div key={item.key}

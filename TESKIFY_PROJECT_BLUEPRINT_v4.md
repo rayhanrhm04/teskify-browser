@@ -569,40 +569,40 @@ Potential tool categories:
 
 ### Browser tools
 
--   `qara_browser_list_tabs`
--   `qara_browser_get_active_tab`
--   `qara_browser_navigate`
--   `qara_browser_get_url`
--   `qara_browser_screenshot`
--   `qara_browser_get_page_title`
+-   `teskify_browser_list_tabs`
+-   `teskify_browser_get_active_tab`
+-   `teskify_browser_navigate`
+-   `teskify_browser_get_url`
+-   `teskify_browser_screenshot`
+-   `teskify_browser_get_page_title`
 
 ### Inspector tools
 
--   `qara_network_list_requests`
--   `qara_network_get_request`
--   `qara_console_list_entries`
--   `qara_responsive_set_viewport`
+-   `teskify_network_list_requests`
+-   `teskify_network_get_request`
+-   `teskify_console_list_entries`
+-   `teskify_responsive_set_viewport`
 
 ### Automation tools
 
--   `qara_automation_create_session`
--   `qara_automation_run`
--   `qara_automation_get_status`
--   `qara_automation_get_results`
--   `qara_automation_get_artifacts`
--   `qara_automation_stop`
+-   `teskify_automation_create_session`
+-   `teskify_automation_run`
+-   `teskify_automation_get_status`
+-   `teskify_automation_get_results`
+-   `teskify_automation_get_artifacts`
+-   `teskify_automation_stop`
 
 ### API tools
 
--   `qara_api_send_request`
--   `qara_api_get_collection`
--   `qara_api_list_environments`
+-   `teskify_api_send_request`
+-   `teskify_api_get_collection`
+-   `teskify_api_list_environments`
 
 ### Evidence tools
 
--   `qara_bug_create_draft`
--   `qara_bug_get_report`
--   `qara_evidence_list`
+-   `teskify_bug_create_draft`
+-   `teskify_bug_get_report`
+-   `teskify_evidence_list`
 
 Tool names and schemas are proposals. Design narrow, predictable
 schemas. Do not expose a generic unrestricted shell or arbitrary

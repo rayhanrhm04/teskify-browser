@@ -18,6 +18,7 @@ type Reply = {
   'inspector-fixture-load':null;
   'phase15-report':null;
   open: string;
+  'pending-windows': {source:string; url:string; profile:string}[];
   switch: null;
   close: { active: string | null; closed: boolean };
   events: InspectorEvent[];
@@ -74,13 +75,13 @@ async function smoke(httpsUrl: string) {
         rows.some(e => e.event === 'page:Finished') &&
         rows.some(e => e.event === 'Network.requestWillBeSent' && e.fixture === marker) &&
         rows.some(e => e.event === 'Network.responseReceived' && e.fixture === marker && e.status === 200) &&
-        rows.some(e => e.console === 'qara-console-' + marker) &&
-        rows.some(e => e.exception === 'qara-exception-' + marker));
+        rows.some(e => e.console === 'teskify-console-' + marker) &&
+        rows.some(e => e.exception === 'teskify-exception-' + marker));
       result['events' + marker] = events;
       const other = marker === 'A' ? 'B' : 'A';
       check('isolatedEvents' + marker, !events.some(e =>
-        e.fixture === other || e.console === 'qara-console-' + other ||
-        e.exception === 'qara-exception-' + other));
+        e.fixture === other || e.console === 'teskify-console-' + other ||
+        e.exception === 'teskify-exception-' + other));
     }
     await probe('switch', { id: a });
     check('controllerVisibility', await probe('visibility', { id: a }) &&
@@ -151,8 +152,25 @@ export function PhaseZero() {
     }).catch(e => setMessage(String(e)));
   }, []);
 
+  useEffect(() => {
+    let live = true;
+    const timer = setInterval(() => {
+      void probe('pending-windows').then(async pending => {
+        if (!live) return;
+        for (const item of pending) {
+          if (item.url === 'about:blank') continue;
+          const id = await probe('open', {url: item.url});
+          if (!live) return;
+          setTabs(current => current.includes(id) ? current : [...current, id]);
+          setActive(id);
+        }
+      }).catch(() => {});
+    }, 250);
+    return () => { live = false; clearInterval(timer); };
+  }, []);
+
   return <main>
-    <strong>Qara Phase 0</strong>
+    <strong>Teskify Phase 0</strong>
     <p>
       <input aria-label="HTTPS or fixture URL" value={url} onChange={e => setUrl(e.target.value)} size={45}/>
       <button disabled={busy || tabs.length >= 2} onClick={() => run(async () => {
@@ -172,13 +190,13 @@ export function PhaseZero() {
       <button disabled={busy || !active} onClick={() => run(async () => {
         await probe('resize', {id:active, width:390, height:400});
         return until(() => probe('measure', {id:active}), v => v?.width === 390 && v.height === 400);
-      })}>Resize to 390 Ã— 400</button>
+      })}>Resize to 390 × 400</button>
       <button disabled={busy || !active} onClick={() => run(() => probe('capture', {id:active}))}>Save PNG</button>
       <button disabled={busy || !active} onClick={() => run(async () =>
         (await probe('events', {id:active})).slice(-4))}>Latest events</button>
     </p>
     <output aria-live="polite" style={{display:'block',maxHeight:45,overflow:'auto'}}>
-      {busy ? 'Runningâ€¦' : message}
+      {busy ? 'Running…' : message}
     </output>
   </main>;
 }

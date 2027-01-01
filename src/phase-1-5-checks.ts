@@ -153,14 +153,14 @@ export async function runProductivityChecks(mode:'productivity'|'private') {
         const b=await runtimePage(second,'Fixture B');
         try {
           require(await denied(a,echo.key),'Inactive tab preview succeeded');
-          const other=await until(()=>browser('inspector-batch',{id:b}),batch=>batch.console.entries.some(event=>event.message?.includes('qara-console-B')));
+          const other=await until(()=>browser('inspector-batch',{id:b}),batch=>batch.console.entries.some(event=>event.message?.includes('teskify-console-B')));
           require(!other.console.entries.some(event=>event.message?.includes('qa-info-A')) && !other.network.entries.some(event=>event.path==='/qa-echo'),'Inspector lanes crossed tab boundaries');
         } finally {await browser('close',{id:b});}
         await browser('switch',{id:a});
         await browser('inspector-preserve',{id:a,domain:'network',enabled:true});
         await browser('navigate',{id:a,url:second});
         await load(a,'Fixture B');
-        const after=await until(()=>browser('inspector-batch',{id:a}),batch=>batch.console.entries.some(event=>event.message?.includes('qara-console-B')));
+        const after=await until(()=>browser('inspector-batch',{id:a}),batch=>batch.console.entries.some(event=>event.message?.includes('teskify-console-B')));
         require(after.preserve.network && !after.preserve.console && after.network.generation===before.network.generation &&
           after.console.generation>before.console.generation && !after.console.entries.some(event=>event.message?.includes('qa-info-A')),'Preserve is not independent across navigation');
         await browser('clear-events',{id:a,domain:'console'});
@@ -300,17 +300,17 @@ export async function runProductivityChecks(mode:'productivity'|'private') {
       await until(async()=>document.querySelector('.request-waterfall span'),Boolean);
       const console=await until(async()=>Array.from(document.querySelectorAll<HTMLButtonElement>('.inspector-head [role=tab]')).find(item=>item.textContent?.startsWith('Console')),Boolean);
       console!.click();
-      await until(async()=>document.querySelector('.console-messages')?.textContent,text=>!!text?.includes('qara-console-A'));
+      await until(async()=>document.querySelector('.console-messages')?.textContent,text=>!!text?.includes('teskify-console-A'));
       const search=document.querySelector<HTMLInputElement>('[aria-label="Filter console"]')!;
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(search,'qara-console-A');
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(search,'teskify-console-A');
       search.dispatchEvent(new Event('input',{bubbles:true}));
-      await until(async()=>document.querySelector('.console-messages')?.textContent,text=>!!text?.includes('qara-console-A') && !text.includes('qara-exception-A'));
+      await until(async()=>document.querySelector('.console-messages')?.textContent,text=>!!text?.includes('teskify-console-A') && !text.includes('teskify-exception-A'));
       await button('[aria-label="New tab"]');
       await openStart(second);
       await until(async()=>tabs().map(tab=>tab.title),titles=>titles.includes('Fixture B'));
       if (!document.querySelector('.inspector-head [aria-selected=true]')?.textContent?.startsWith('Network')) return false;
       tabs().find(tab=>tab.title==='Fixture A')!.click();
-      await until(async()=>document.querySelector('.console-messages')?.textContent,text=>!!text?.includes('qara-console-A') && !text.includes('qara-console-B'));
+      await until(async()=>document.querySelector('.console-messages')?.textContent,text=>!!text?.includes('teskify-console-A') && !text.includes('teskify-console-B'));
       await button('[aria-label="Close inspector"]');
       await button('.tab.selected .tab-close');
       await until(async()=>tabs().length,count=>count===1);

@@ -112,7 +112,7 @@ impl Folder {
 }
 
 fn fixture_root() -> Option<PathBuf> {
-    if std::env::var("QARA_PHASE1_SMOKE").as_deref() != Ok("responsive") {
+    if std::env::var("TESKIFY_PHASE1_SMOKE").as_deref() != Ok("responsive") {
         return None;
     }
     let root = crate::productivity::test_exports()?.canonicalize().ok()?;

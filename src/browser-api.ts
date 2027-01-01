@@ -92,6 +92,8 @@ type Actions = {
   'capture-save': {file:string;width:number;height:number}|null;
   'capture-end': null;
   'save-bug-report': {file: string};
+  'pending-windows': {source:string; url:string; profile:'personal'|'work'}[];
+  'popup-fixture': null;
 };
 
 export type CapturePreview = {handle:number;src:string;width:number;height:number;source:'page'|'desktop'};
