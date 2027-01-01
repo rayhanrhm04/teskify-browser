@@ -41,7 +41,7 @@ From Bug Reports choose **Offline HTML (.zip)**, optionally check **Include save
 - [ ] Compose independently in Personal and Work. Save, restart, reopen, edit, and delete. Verify private-window restrictions and deny report commands from a website WebView.
 - [ ] Attach specific evidence to a report, navigate or close the source tab, then reopen the report. Reject stale or cross-profile selections, oversized files, and unsafe paths. Simulate a failed attachment write and check for incomplete records or orphan files.
 - [ ] Use synthetic secrets in URL components, headers, bodies, and Console text. Confirm sensitive values stay out of stored and exported evidence. Export text containing HTML and confirm it opens as inert text.
-- [x] Open exported JSON and the relocated HTML bundle offline. Verify attachment links, cancellation, and error feedback. Repeat Phase 2 regressions for capture, Inspector, and Responsive Workspace.
+- [ ] Open exported JSON and the relocated HTML bundle offline. Verify attachment links, cancellation, and error feedback. Repeat Phase 2 regressions for capture, Inspector, and Responsive Workspace.
 
 ## Phase 3D Windows results
 
@@ -53,4 +53,4 @@ Observed on 1 January 2027, Windows 10.0.26300, WebView2 159.0.4402.78, from `ma
 - Native Save used an isolated `TESKIFY_PHASE1_SMOKE=preview` profile so the live library was not opened. Cancel closed **Save as — teskify** and wrote no file. Saving Excel to `D:\Temp\teskify-phase3d-native-export\phase3d-native.xlsx` wrote a workbook with `Teskify fixture report`. Saving the same path again showed **phase3d-native.xlsx already exists. Would you like to replace it?** with **Replace** and **Cancel**. After that prompt the destination file was rewritten.
 - `scripts/smoke.ps1` needed a UTF-8 BOM so Windows PowerShell 5.1 keeps the bookmark fixture `é`, and `Add-Type -AssemblyName System.IO.Compression.FileSystem` so the productivity ZIP checks can load `ZipFile`.
 
-Still open: a failed v1 library migration on a real Personal/Work database with bookmarks and history; a dedicated GUI restart/reopen of a saved report; oversized or unsafe attachment paths in the GUI; and the Phase 4 Windows/WebView2 matrix.
+Still open: a failed v1 library migration on a real Personal/Work database with bookmarks and history; a dedicated GUI restart/reopen of a saved report; oversized or unsafe attachment paths in the GUI; GUI error feedback for a denied export destination; and the Phase 4 Windows/WebView2 matrix. The last checklist box stays open because denied-destination error feedback was covered by a Rust unit test, not a GUI run.
